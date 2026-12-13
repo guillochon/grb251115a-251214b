@@ -1,0 +1,10 @@
+pivot wavelength: UVOT u 3467 A, Mephisto u 3423 A
+  beta = 0.5: m(UVOT u) - m(Mephisto u) = -0.006 mag
+  beta = 1.0: m(UVOT u) - m(Mephisto u) = -0.012 mag
+  beta = 1.5: m(UVOT u) - m(Mephisto u) = -0.020 mag
+  beta = 2.0: m(UVOT u) - m(Mephisto u) = -0.028 mag
+GRB 251214B u-band decay index from 402 s to 10310 s: > 1.11
+cap on Image 1 at 10.05 hr: 2.79 uJy; excess 7.87 uJy (-1.73); difference 2.9 sigma
+extra u-band extinction toward Image 2 that removes the tension: 1.12 mag
+  Milky Way G23 R_V=3.1: A(2013 A rest)/A_V = 2.95, so Delta A_V = 0.38 mag
+  SMC bar G03: A(2013 A rest)/A_V = 3.39, so Delta A_V = 0.33 mag

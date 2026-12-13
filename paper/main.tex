@@ -21,6 +21,14 @@
 
 % Paper-wide macros, the ADS journal abbreviations, and the theorem environments.
 \input{macros}
+% Let up to two full-width floats share the top of a page so figures stay near their first mention.
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
 
 % Keep short inline math on one line in the single-column layout. A long formula that
 % must break is wrapped as {\relpenalty=200 $...$}. Two columns keep TeX's defaults.
@@ -68,7 +76,7 @@
 
 % The abstract is primitive TeX on purpose: arXiv and the journal take it as pasted text.
 \begin{abstract}
-GRB\,251115A and GRB\,251214B ranked first in a search for pairs of gamma-ray bursts (GRBs) using Fermi and Swift sky localizations. The December afterglow lies $2.1'$ from the center of the November Fermi-LAT error circle. We tested whether the two bursts could be gravitationally lensed images of one event. Both Fermi-GBM light curves show a broad pulse, a deep minimum and a sharp second pulse. Using Swift-BAT for the fainter burst raised the reported correlation from $r=0.815$ to $0.966$. A single delay of 29.23~d aligns both pulses with no measurable stretch ($s=1.01 \pm 0.03$). One Band spectral shape fits both bursts ($p=0.56$), and their flux ratio is consistent with a constant across 8--320~keV. To assess how often unrelated bursts could mimic this match, we dimmed GBM controls to the observed count levels. The waveform cuts admitted 0.041--0.042\% of unrelated pairs. Combining three candidate-specific cuts with sky positions and lens delays gives a two-sided Gaussian equivalent of 4.7$\sigma$. A joint score trained and tested on separate bursts gives 3.2--3.9$\sigma$. Both tests are retrospective and leave the global significance of the original search undetermined. We consider this pair a strong candidate for galaxy-scale GRB lensing. If the galaxy at $z_{\rm phot} \approx 0.7$ lenses the burst, deep HST or JWST imaging could reveal multiple images of a background host separated by roughly $0.5''$--$1''$. Spectroscopy could establish whether the host lies behind the galaxy. With both redshifts and a well-constrained lens mass model, the measured delay could provide an independent estimate of Hubble's constant.
+GRB\,251115A and GRB\,251214B ranked first in a search for pairs of gamma-ray bursts (GRBs) using Fermi and Swift sky localizations. The December afterglow lies $2.1'$ from the center of the November Fermi-LAT error circle. We tested whether the two bursts could be gravitationally lensed images of one event. Both Fermi-GBM light curves show a broad pulse, a deep minimum and a sharp second pulse. Using Swift-BAT for the fainter burst raised the reported correlation from $r=0.815$ to $0.966$. A single delay of 29.23~d aligns both pulses with no measurable stretch ($s=1.01 \pm 0.03$). One Band spectral shape fits both bursts ($p=0.56$), and their flux ratio is consistent with a constant across 8--320~keV. To assess how often unrelated bursts could mimic this match, we dimmed GBM controls to the observed count levels. The light-curve cuts admitted 0.041--0.042\% of unrelated pairs. Combining three candidate-specific cuts with sky positions and lens delays gives a two-sided Gaussian equivalent of 4.7$\sigma$. A joint score trained and tested on separate bursts gives 3.2--3.9$\sigma$. Both tests are retrospective and leave the global significance of the original search undetermined. We consider this pair a strong candidate for galaxy-scale GRB lensing. If the galaxy at $z_{\rm phot} \approx 0.7$ lenses the burst, deep HST or JWST imaging could reveal multiple images of a background host separated by roughly $0.5''$--$1''$. Spectroscopy could establish whether the host lies behind the galaxy. With both redshifts and a well-constrained lens mass model, the measured delay could provide an independent estimate of Hubble's constant.
 \end{abstract}
 
 \keywords{Gamma-ray bursts --- Strong gravitational lensing --- Gravitational lensing --- Transient sources}
@@ -86,31 +94,13 @@ Theoretical work estimated that $0.05\%$--$0.4\%$ of cosmological GRBs should be
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/cutouts.pdf}
-\caption{The field of GRB\,251214B at six epochs ($24''$ on a side, north up, east left), centered on the galaxy coincident with the December afterglow and composited over DESI Legacy Imaging Surveys Data Release~10 (LS~DR10) imaging. Axes give offsets in R.A. ($\Delta\alpha\cos\delta$) and declination ($\Delta\delta$) from the galaxy center at $(\mathrm{R.A.}, \mathrm{Decl.}) = (330.21067^\circ, -9.16280^\circ)$; the bar in each panel marks $5''$, or 36~kpc at $z = 0.70$. Top row: pre-burst LS~DR10; Swift Ultraviolet/Optical Telescope (UVOT) $u$-band frame 10~hr after GRB\,251115A containing the candidate Image~1 excess (blue source north of center); and Zwicky Transient Facility (ZTF) $r$-band frame on 2025 December~13 \citep{Masci2019}. Bottom row: Swift-UVOT frames 63~s and 15~min after GRB\,251214B (Image~2), and UVOT $u$-band on December~15. The display stretch highlights the November~15 blue excess; its local amplitude is 3--4$\sigma$ (Section~\ref{sec:multiwave-counterparts}).}
+\caption{The field of GRB\,251214B at six epochs, each panel showing one instrument's own image in its native pixels ($24''$ on a side, north up, east left). Axes give offsets in R.A. ($\Delta\alpha\cos\delta$) and declination ($\Delta\delta$) from the galaxy center at $(\mathrm{R.A.}, \mathrm{Decl.}) = (330.21067^\circ, -9.16280^\circ)$; the bar marks $5''$, or 36~kpc at $z = 0.70$, and the label at upper right gives the pixel size. Each image is divided by its own sky noise $\sigma$ and shown with the same asinh stretch from $-2\sigma$ (white) to $+25\sigma$ (black), so the noise looks alike in all panels. Orange ticks mark the UVOT afterglow of GRB\,251214B (Image~2; \citealt{GCN43105}) and blue ticks the candidate Image~1 position from the Gaia-tied astrometry (Section~\ref{sec:multiwave-counterparts}). Top row: pre-burst LS~DR10 $r$; Swift-UVOT $u$ at $T_0 + 9.9$--$10.2$~hr after GRB\,251115A (1,039~s), the frame containing the candidate Image~1 excess; and Zwicky Transient Facility (ZTF) $r$ on 2025 December~13 (30~s; \citealt{Masci2019}). Bottom row: UVOT white at $T_0 + 64$--$214$~s and $T_0 + 14.6$--$17.1$~min after GRB\,251214B (147~s each), and UVOT $u$ at $T_0 + 27.6$--$27.9$~hr (885~s). The November~15 excess reaches $3.8\sigma$ in a single $1''$ pixel, within one pixel of the Image~1 mark. Neither the excess nor the galaxy is detected in the December~15 $u$ frame or in the ZTF frame.}
 \label{fig:cutouts}
 \end{figure*}
 
-Systematic searches for lensed GRB pairs separated by days to months have so far found no confirmed system in data from the Burst and Transient Source Experiment \citep[BATSE;][]{Li2014}, early observations from the Fermi Gamma-ray Space Telescope \citep{Veres2009}, 11~yr of the Fermi Gamma-ray Burst Monitor \citep[GBM; $\approx 2{,}700$ bursts;][]{Ahlgren2020}, or Neil Gehrels Swift Observatory bursts projected near galaxy clusters \citep{Ryczanowski2026}. \citet{Ahlgren2020} found that their closest matches were smooth single-pulse bursts that resembled each other by chance. Several groups have reported intra-burst echoes separated by seconds, attributed to compact lenses of $10^{4}$--$10^{7}$~\Msun{} \citep{Paynter2021, Kalantari2021, Wang2021, Yang2021, Veres2021, Lin2022, Wang2022, Kalantari2022}. Independent reanalyses found energy-dependent flux ratios or discrepant pulse profiles in the candidates they examined \citep{Mukherjee2021, Mukherjee2024, Zhao2025}. A recent review concluded that no gravitationally lensed GRB has been confirmed \citep{Levan2025}, while gamma-ray time delays have been measured in lensed blazars \citep{Barnacka2011, Cheung2014, Buson2025}.
+Systematic searches for lensed GRB pairs separated by days to months have so far found no confirmed system in data from the Burst and Transient Source Experiment \citep[BATSE;][]{Li2014}, early observations from the Fermi Gamma-ray Space Telescope \citep{Veres2009}, 11~yr of the Fermi Gamma-ray Burst Monitor \citep[GBM; $\approx 2{,}700$ bursts;][]{Ahlgren2020}, or Neil Gehrels Swift Observatory bursts projected near galaxy clusters \citep{Ryczanowski2026}; monitoring galaxy groups and clusters could extend such searches to real-time surveys \citep{Ryczanowski2023}. \citet{Ahlgren2020} found that their closest matches were smooth single-pulse bursts that resembled each other by chance. Several groups have reported intra-burst echoes separated by seconds, attributed to compact lenses of $10^{4}$--$10^{7}$~\Msun{} \citep{Paynter2021, Kalantari2021, Wang2021, Yang2021, Veres2021, Lin2022, Wang2022, Kalantari2022}. Independent reanalyses found energy-dependent flux ratios or discrepant pulse profiles in the candidates they examined \citep{Mukherjee2021, Mukherjee2024, Zhao2025}. A recent review concluded that no gravitationally lensed GRB has been confirmed \citep{Levan2025}, while gamma-ray time delays have been measured in lensed blazars \citep{Barnacka2011, Cheung2014, Buson2025}.
 
-GRB\,251115A and GRB\,251214B ranked first in a search for lensed pairs using Fermi and Swift localizations \citep{Buccellato2026}. We tested whether the two bursts, recorded 29.2~d apart, also share the light curve and spectrum expected for two images of one event. Under the strong-lensing hypothesis, we refer to the earlier, brighter burst (GRB\,251115A) as candidate Image~1 and to the later, fainter burst (GRB\,251214B) as candidate Image~2. Figure~\ref{fig:cutouts} shows the field of GRB\,251214B across six epochs spanning pre-burst imaging, the archival UVOT frame 10~hr after GRB\,251115A, the bright GRB\,251214B afterglow, and post-burst fading. Our goal is to test strong gravitational lensing against the null hypothesis of two unrelated bursts, with GRB\,251214B originating in an ordinary host galaxy along the line of sight.
-
-Section~\ref{sec:data} describes the catalog selection and observations. In Section~\ref{sec:prompt} we compare the light curves and spectra and estimate how often unrelated bursts match. Section~\ref{sec:multiwave} examines the archival counterparts and the galaxy at the afterglow position. Section~\ref{sec:discussion} compares the lens and host interpretations, tests the sensitivity of the chance-coincidence estimates to the ranking rule and discusses follow-up observations. Section~\ref{sec:conclusions} summarizes our conclusions. Appendices~\ref{app:prompt}--\ref{app:provenance} give the cross-checks and data sources.
-
-Throughout this paper, we adopt a flat $\Lambda$CDM cosmology with $H_0 = 70$~\kms\,Mpc$^{-1}$, $\Omega_{\rm m} = 0.3$, and $\Omega_\Lambda = 0.7$, which yields an angular scale of $7.15$~kpc per arcsec at $z = 0.70$. Magnitudes are on the AB system except for the early Swift-UVOT measurements, which we quote in the UVOT system \citep{GCN43105}. We measure position angles (PAs) east of north. Quoted uncertainties correspond to $1\sigma$ (68\% confidence) intervals unless stated otherwise.
-
-\section{Candidate Selection and Observations}
-\label{sec:data}
-
-\subsection{Catalog Search}
-\label{sec:selection}
-
-\citet{Buccellato2026} searched 18.4~yr of Fermi and Swift catalogs for lensed pairs among 3,619 GRBs. The search considered roughly $6.5 \times 10^6$ pairs separated by at least 1~d and required at least one Fermi-LAT or Swift localization. GRB\,251115A and GRB\,251214B had the highest reported $\log B$, where $B$ is the Bayes factor. The December X-ray afterglow lies $\latOffset'$ from the center of the November LAT error circle of radius $0.36^\circ$.
-
-The discovery report describes a sky search followed by tests of the selected pair's light curves and spectral hardness. It gives a probability of $\pGlobal$ that the highest score in an unlensed catalog would equal or exceed the observed maximum. The archived verification code takes this probability as an input. We could not determine whether light-curve shape or delay also entered the original ranking. We therefore assess the agreement of the two bursts separately from the significance of the search (Section~\ref{sec:disc-chance}).
-
-\subsection{Observations and Data}
-
-Table~\ref{tab:bursts} summarizes the properties of GRB\,251115A and GRB\,251214B as reported in General Coordinates Network (GCN) Circulars. The GBM team reported two peaks in GRB\,251115A before the December event \citep{GCN42792}. Both bursts have durations ($T_{90}$, the interval enclosing 90\% of the prompt fluence in 50--300~keV) of roughly 13--15~s. For each burst, $T_0$ denotes its Fermi-GBM trigger time.
+GRB\,251115A and GRB\,251214B ranked first in a search for lensed pairs using Fermi and Swift localizations \citep{Buccellato2026}. We tested whether the two bursts, recorded 29.2~d apart, also share the light curve and spectrum expected for two images of one event. Under the strong-lensing hypothesis, we refer to the earlier, brighter burst (GRB\,251115A) as candidate Image~1 and to the later, fainter burst (GRB\,251214B) as candidate Image~2. Figure~\ref{fig:cutouts} shows the field before and after both bursts. We test strong gravitational lensing against the null hypothesis of two unrelated bursts, with GRB\,251214B originating in an ordinary galaxy along the line of sight.
 
 \begin{table*}[t]
 \centering
@@ -135,6 +125,24 @@ Optical/UV & \cellC{No afterglow reported} & \cellC{Afterglow, $\mathrm{white} =
 \end{tabular}
 \end{table*}
 
+Section~\ref{sec:data} describes the catalog selection and observations. In Section~\ref{sec:prompt} we compare the light curves and spectra and estimate how often unrelated bursts match. Section~\ref{sec:multiwave} examines the archival counterparts and the galaxy at the afterglow position. Section~\ref{sec:discussion} compares the lens and host interpretations, summarizes the chance-coincidence estimates and discusses follow-up observations. Section~\ref{sec:conclusions} summarizes our conclusions. The appendices give the cross-checks, the full chance-coincidence calculations and the data sources.
+
+Throughout this paper, we adopt a flat $\Lambda$CDM cosmology with $H_0 = 70$~\kms\,Mpc$^{-1}$, $\Omega_{\rm m} = 0.3$, and $\Omega_\Lambda = 0.7$, which yields an angular scale of $7.15$~kpc per arcsec at $z = 0.70$. Magnitudes are on the AB system except for the early Swift-UVOT measurements, which we quote in the UVOT system \citep{GCN43105}. We measure position angles (PAs) east of north. Quoted uncertainties correspond to $1\sigma$ (68\% confidence) intervals unless stated otherwise.
+
+\section{Candidate Selection and Observations}
+\label{sec:data}
+
+\subsection{Catalog Search}
+\label{sec:selection}
+
+\citet{Buccellato2026} searched 18.4~yr of Fermi and Swift catalogs for lensed pairs among 3,619 GRBs. The search considered roughly $6.5 \times 10^6$ pairs separated by at least 1~d and required at least one Fermi-LAT or Swift localization. GRB\,251115A and GRB\,251214B had the highest reported $\log B$, where $B$ is the Bayes factor. The December X-ray afterglow lies $\latOffset'$ from the center of the November LAT error circle of radius $0.36^\circ$.
+
+The discovery report describes a sky search followed by tests of the selected pair's light curves and spectral hardness. It gives a probability of $\pGlobal$ that the highest score in an unlensed catalog would equal or exceed the observed maximum. The archived verification code takes this probability as an input. We could not determine whether light-curve shape or delay also entered the original ranking. We therefore assess the agreement of the two bursts separately from the significance of the search (Section~\ref{sec:disc-chance}).
+
+\subsection{Observations and Data}
+
+Table~\ref{tab:bursts} summarizes the properties of GRB\,251115A and GRB\,251214B as reported in General Coordinates Network (GCN) Circulars. The GBM team reported two peaks in GRB\,251115A before the December event \citep{GCN42792}. Both bursts have durations ($T_{90}$, the interval enclosing 90\% of the prompt fluence in 50--300~keV) of roughly 13--15~s. For each burst, $T_0$ denotes its Fermi-GBM trigger time.
+
 Our gamma-ray analysis uses public Fermi-GBM \citep{Meegan2009} time-tagged event (TTE) and spectral data for both bursts, together with the 64~ms light curves of GRB\,251214B from the Swift Burst Alert Telescope \citep[BAT;][]{Gehrels2004, Barthelmy2005}. Because the single-matrix response file from GBM for GRB\,251115A is tabulated roughly $100^\circ$ from the true sky position, all spectral fits in this work use time-dependent RSP2 detector response matrices. The Gravitational wave high-energy Electromagnetic Counterpart All-sky Monitor (GECAM-B) also detected GRB\,251214B \citep{GCN43113}, but its data are not public.
 
 GRB\,251115A fell outside the Swift-BAT field of view, so Swift did not observe it promptly. Starting at $T_0 + 35.6$~ks, Swift tiled the Fermi Large Area Telescope \citep[LAT;][]{Atwood2009} error circle ($0.36^\circ$ radius) with five pointings \citep{GCN42696, GCN42697}. The Swift X-Ray Telescope \citep[XRT;][]{Burrows2005} team reported six uncataloged X-ray sources, none brighter than the ROSAT All-Sky Survey (RASS) limit or confirmed to fade, and identified no X-ray afterglow \citep{GCN42733}. One of those pointings covered the subsequent position of GRB\,251214B with both XRT and 1,039~s of Swift Ultraviolet/Optical Telescope \citep[UVOT;][]{Roming2005} $u$-band exposure at a mean epoch of $T_0 + 10.05$~hr.
@@ -146,41 +154,26 @@ To analyze the astrometry, galaxy morphology, and archival counterparts, we used
 \section{Prompt Gamma-Ray Evidence}
 \label{sec:prompt}
 
-\subsection{Light Curves and Barycentric Time Delay}
-\label{sec:prompt-lc}
-
-Lensing predicts that one delay and one flux ratio align both pulses without stretching the time axis ($s=1$). For the selected pair, we compared the two Fermi-GBM light curves and then used the more sensitive Swift-BAT data for GRB\,251214B in 256~ms bins (Figure~\ref{fig:lightcurves}). Both show a broad initial pulse, a deep dip near 3.5~s after onset, a sharp second pulse near 4.5~s and a soft tail.
-
-\begin{figure}[t]
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=\figwidth]{figures/lightcurves.pdf}
 \caption{Peak-normalized prompt light curves of GRB\,251115A (Fermi-GBM, blue) and GRB\,251214B (Swift-BAT, orange) in 256~ms bins, with GRB\,251214B shifted by the time delay $\Delta t$. (a) Primary GBM extraction (n6, n7 and n8, 10--300~keV) with $1\sigma$ shading. (b) Independent extraction (GBM, 8--300~keV). Both show a softer second pulse.}
 \label{fig:lightcurves}
 \end{figure}
 
+\subsection{Light Curves and Barycentric Time Delay}
+\label{sec:prompt-lc}
+
+Lensing predicts that one delay and one flux ratio align both pulses without stretching the time axis ($s=1$). For the selected pair, we compared the two Fermi-GBM light curves and then used the more sensitive Swift-BAT data for GRB\,251214B in 256~ms bins (Figure~\ref{fig:lightcurves}). Both show a broad initial pulse, a deep dip near 3.5~s after onset, a sharp second pulse near 4.5~s and a soft tail.
+
 We measured the arrival-time delay $\Delta t$ by cross-correlating the background-subtracted prompt light curves at 32~ms resolution and correcting both trigger times to the Solar System barycenter (SSB). Independent ephemeris calculations confirm the light-travel correction to the SSB of $-248.20$~s to better than 1~ms. Although the initial cross-correlation quoted a formal uncertainty of $\pm 4$~ms ($\Delta t = 2{,}525{,}886.467 \pm 0.004$~s), an independent extraction shifts the lag by 14~ms, and Poisson simulations of identical bursts at the observed counts recover a known lag with a central 68\% error span of $-24$ to $+22$~ms (Appendix~\ref{app:prompt}). We therefore adopt a barycentric delay of $\Delta t = 2{,}525{,}886.47 \pm 0.02$~s ($29.2348$~d).
 
-In 256~ms bins, the reported Pearson correlation coefficient between the GBM curve of GRB\,251115A and the BAT curve of GRB\,251214B is $r_{256} = 0.966$ ($r_{256} = 0.962$ in an independent extraction, with $\chi^2 = 71.9$ for 60 degrees of freedom, $p = 0.14$). That cross-burst correlation exceeds the correlation between the BAT and GBM curves of GRB\,251214B itself ($r_{256} = 0.808$) because BAT records substantially more counts than GBM for the fainter second burst.
+In 256~ms bins, the reported Pearson correlation coefficient between the GBM curve of GRB\,251115A and the BAT curve of GRB\,251214B is $r_{256} = 0.966$ ($r_{256} = 0.962$ in an independent extraction, with $\chi^2 = 71.9$ for 60 degrees of freedom, $p = 0.14$). Within GBM alone, the two bursts correlate at $r_{256} = 0.815$. The cross-burst correlation with BAT is higher, and even exceeds the correlation between the BAT and GBM curves of GRB\,251214B itself ($r_{256} = 0.808$), because BAT records substantially more counts than GBM for the fainter second burst.
 
 We compared the two bursts within Fermi-GBM to avoid differences between the GBM and BAT responses. Using a likelihood-ratio test of identical shape in which each 256~ms bin shares a single free amplitude scaled by one global ratio, the two bursts are statistically consistent in both 8--50~keV (deviance 80.0 for 61 degrees of freedom, $p = 0.05$) and 50--300~keV (deviance 58.3 for 61 degrees of freedom, $p = 0.57$). Fitting a temporal stretch factor within GBM yields $s = 1.014 \pm 0.026$ for the best-placed detector pair and $s = 0.959 \pm 0.023$ ($p = 0.08$) when summing all sodium iodide (NaI) detectors, consistent with $s = 1$. Secondary checks across bin sizes and unmasked BAT data are summarized in Appendix~\ref{app:prompt}.
 
 \subsection{Spectral Consistency and Achromaticity}
 \label{sec:prompt-energy}
-
-For a point source in geometric optics, lensing predicts that the flux ratio $\mu_1/\mu_2$ of GRB\,251115A to GRB\,251214B is independent of photon energy and that both images share one intrinsic spectrum. We measured $\mu_1/\mu_2$ across 8--320~keV using direct count ratios of the nearly face-on NaI detectors (n8 at $16.5^\circ$ from the source for GRB\,251115A, and n4 at $12.4^\circ$ for GRB\,251214B) in seven bands, and response-folded ratios combining all illuminated NaI detectors. Neither GBM spectrum shows a detection above 300~keV, so the achromaticity test spans roughly 1.5 decades in energy.
-
-Both estimates are consistent with an energy-independent flux ratio. The seven face-on bands give a weighted mean of $\mu_1/\mu_2 = 2.64 \pm 0.23$, consistent with a constant ($\chi^2 = 5.76$ for 6 degrees of freedom, $p = 0.45$). Response-folded joint fits across all NaI detectors give an overall ratio of $\mu_1/\mu_2 = 2.75$ (68\% interval $2.56$--$2.98$), with $2.77$ ($2.55$--$3.03$) at 8--50~keV and $2.99$ ($2.57$--$3.55$) at 50--300~keV, consistent with a constant across four bands ($\chi^2 = 5.8$ for 3 degrees of freedom, $p = 0.12$).
-
-The preliminary GCN Circulars appeared to contradict spectral equality, reporting $E_{\rm peak} = 36 \pm 6$~keV for GRB\,251115A \citep{GCN42792} versus $1280 \pm 80$~keV for GRB\,251214B \citep{GCN43120}. The two teams fit different spectral models over different time intervals. Refitting GRB\,251214B with the valid RSP2 response shows that a cutoff power law leaves $E_{\rm peak}$ unconstrained ($164$~keV to $>10$~MeV at $1\sigma$), whereas a Band function gives $E_{\rm peak} = 35$~keV (68\% interval 18--89~keV), consistent with GRB\,251115A.
-
-In a joint GBM fit using the Poisson--Gaussian profile likelihood statistic (PG-stat), tying the two bursts to a single Band spectral shape (low-energy photon index $\alpha = -0.82$, peak energy $E_{\rm peak} = 41$~keV [34--47~keV], and high-energy index $\beta = -2.17$) with a separate normalization for each burst changes the fit by $\Delta\mathrm{PG\text{-}stat} = 2.06$ for three fewer free parameters ($p = 0.56$). A shared Band spectrum also fits each pulse separately ($p = 0.41$), capturing the same hard-to-soft evolution from $E_{\rm peak} \approx 128$~keV in pulse~1 to $\approx 35$~keV in pulse~2 in both bursts. Figure~\ref{fig:energy} compares the two estimates of the ratio as a function of energy. Because GRB\,251214B has only $\approx 2{,}100$ net counts, spectral tests have limited statistical power to exclude distinct intrinsic spectra (Appendix~\ref{app:prompt}).
-
-\subsection{Empirical False-Match Rate}
-\label{sec:prompt-null}
-
-Among 160--282 bright control bursts, none matched the GBM light curve of GRB\,251115A as closely as GRB\,251214B did ($r_{256}=0.815$). The largest unrelated correlations were $0.780$--$0.801$. These samples give the rank of the observed match, with limited resolution in the tail. Among all pairs of undimmed controls, $9/39{,}621$ to $33/37{,}128$ passed the waveform and hardness cuts. Smooth single pulses dominate those matches (Appendix~\ref{app:prompt}).
-
-In a follow-up to the discovery, we dimmed 279 bright GBM bursts to the count levels of the selected pair. We used controls with $8 \le T_{90} \le 25$~s and fluences of at least $7 \times 10^{-6}$~erg~cm$^{-2}$. We simulated three noise realizations per pair. The reported test required broadband and joint two-band deviances no larger than those of the candidate and $r_{256} \ge 0.819$ in the binned GBM data. The broadband deviance alone admitted 8\%--9\% of pairs. The combined criteria admitted $\rateTrig\%$ with trigger alignment and $\rateOnset\%$ with onset alignment.
 
 \begin{figure}[t]
 \centering
@@ -189,11 +182,13 @@ In a follow-up to the discovery, we dimmed 279 bright GBM bursts to the count le
 \label{fig:energy}
 \end{figure}
 
-The reported multi-pulse rate ($\rateMulti\%$) rests on one passing realization per alignment. The 2,790 comparisons with GRB\,251115A reused 279 control bursts. We repeated the test using continuous time-binned (CTIME) data after verifying the five detector headers for the triggers in Appendix~\ref{app:prompt}. The extraction retained $\ctControls$ controls. We used both assignments of the two count levels for each of $\ctPairs$ distinct pairs and ten noise realizations. The original control membership remains unknown.
+For a point source in geometric optics, lensing predicts that the flux ratio $\mu_1/\mu_2$ of GRB\,251115A to GRB\,251214B is independent of photon energy and that both images share one intrinsic spectrum. We measured $\mu_1/\mu_2$ across 8--320~keV using direct count ratios of the nearly face-on NaI detectors (n8 at $16.5^\circ$ from the source for GRB\,251115A, and n4 at $12.4^\circ$ for GRB\,251214B) in seven bands, and response-folded ratios combining all illuminated NaI detectors. Neither GBM spectrum shows a detection above 300~keV, so the achromaticity test spans roughly 1.5 decades in energy.
 
-With the reported lag for the candidate, $\ctMatches$ of $\ctDraws$ comparisons passed the three cuts for trigger and onset alignment, respectively ($\rateReplay\%$). We optimized the lag of each control pair and omitted a preliminary screen on deviance. For comparison, \mbox{Figure~\ref{fig:null}} shows the undimmed controls. We resampled entire bursts with replacement, keeping all their noise realizations together and excluding any comparison of a burst with itself. The outer endpoints of the two 95\% bootstrap intervals were $\bootReplay\%$. The multi-pulse subset yielded two passing comparisons with trigger alignment and none with onset alignment. We cannot estimate its tail reliably.
+Both estimates are consistent with an energy-independent flux ratio. The seven face-on bands give a weighted mean of $\mu_1/\mu_2 = 2.64 \pm 0.23$, consistent with a constant ($\chi^2 = 5.76$ for 6 degrees of freedom, $p = 0.45$). Response-folded joint fits across all NaI detectors give an overall ratio of $\mu_1/\mu_2 = 2.75$ (68\% interval $2.56$--$2.98$), with $2.77$ ($2.55$--$3.03$) at 8--50~keV and $2.99$ ($2.57$--$3.55$) at 50--300~keV, consistent with a constant across four bands ($\chi^2 = 5.8$ for 3 degrees of freedom, $p = 0.12$). Small-scale jet structure could produce some chromaticity even in a lensed pair \citep{Levan2025}.
 
-We also simulated pairs of identical bursts by drawing independent counts from each control profile. Only $\ctEfficiency\%$ passed, compared with 50\% for simulations based on GRB\,251115A alone. With the same grid of 25 lags for the candidate and controls, the trigger-aligned rate for unrelated pairs was $\ctGridRate\%$. The controls sample bright bursts over a narrow duration range. Applying one rate across the catalog assumes that these templates represent the full range of profiles, backgrounds and detector responses.
+The preliminary GCN Circulars appeared to contradict spectral equality, reporting $E_{\rm peak} = 36 \pm 6$~keV for GRB\,251115A \citep{GCN42792} versus $1280 \pm 80$~keV for GRB\,251214B \citep{GCN43120}. The two teams fit different spectral models over different time intervals. Refitting GRB\,251214B with the valid RSP2 response shows that a cutoff power law leaves $E_{\rm peak}$ unconstrained ($164$~keV to $>10$~MeV at $1\sigma$), whereas a Band function gives $E_{\rm peak} = 35$~keV (68\% interval 18--89~keV), consistent with GRB\,251115A.
+
+In a joint GBM fit using the Poisson--Gaussian profile likelihood statistic (PG-stat), tying the two bursts to a single Band spectral shape (low-energy photon index $\alpha = -0.82$, peak energy $E_{\rm peak} = 41$~keV [34--47~keV], and high-energy index $\beta = -2.17$) with a separate normalization for each burst changes the fit by $\Delta\mathrm{PG\text{-}stat} = 2.06$ for three fewer free parameters ($p = 0.56$). A shared Band spectrum also fits each pulse separately ($p = 0.41$), capturing the same hard-to-soft evolution from $E_{\rm peak} \approx 128$~keV in pulse~1 to $\approx 35$~keV in pulse~2 in both bursts. Figure~\ref{fig:energy} compares the two estimates of the ratio as a function of energy. Because GRB\,251214B has only $\approx 2{,}100$ net counts, spectral tests have limited statistical power to exclude distinct intrinsic spectra (Appendix~\ref{app:prompt}).
 
 \begin{figure*}[t]
 \centering
@@ -202,34 +197,27 @@ We also simulated pairs of identical bursts by drawing independent counts from e
 \label{fig:null}
 \end{figure*}
 
+\subsection{Empirical False-Match Rate}
+\label{sec:prompt-null}
+
+Among 160--282 bright control bursts, none matched the GBM light curve of GRB\,251115A as closely as GRB\,251214B did ($r_{256}=0.815$). The largest unrelated correlations were $0.780$--$0.801$. These samples give the rank of the observed match, with limited resolution in the tail. Among all pairs of undimmed controls, $9/39{,}621$ to $33/37{,}128$ passed the light-curve and hardness cuts. Smooth single pulses dominate those matches (Appendix~\ref{app:prompt}).
+
+In a follow-up to the discovery, we dimmed bright GBM bursts to the count levels of the selected pair. Of the 282 bursts with $8 \le T_{90} \le 25$~s and fluences of at least $7 \times 10^{-6}$~erg~cm$^{-2}$, 279 had clean CTIME light curves. We simulated three noise realizations per pair. The reported test required broadband and joint two-band deviances no larger than those of the candidate and $r_{256} \ge 0.819$ in the binned GBM data. The broadband deviance alone admitted 8\%--9\% of pairs. The combined criteria admitted $\rateTrig\%$ with trigger alignment and $\rateOnset\%$ with onset alignment.
+
+The list of the 279 controls was not archived, so we repeated the test with CTIME data for $\ctControls$ bright controls, ten noise realizations and both assignments of the two count levels (Appendix~\ref{app:prompt}). With the reported lag for the candidate, $\rateReplay\%$ of comparisons between unrelated bursts passed the three cuts. Simulated pairs of identical bursts drawn from the control profiles passed at a rate of only $\ctEfficiency\%$, compared with 50\% for simulations based on GRB\,251115A alone, so the cuts are strict for most profiles. Figure~\ref{fig:null} shows the undimmed controls.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/afterglow.pdf}
+\caption{Afterglow light curves against time since each burst's own trigger. (a) Swift-XRT 0.3--10~keV count rate of GRB\,251214B (Image~2, orange) in a $25''$ aperture. Open symbols with arrows are lower limits affected by pile-up, and the line is a power-law fit after 10~ks (dotted where extrapolated). The blue band is the lensing prediction for Image~1, 2.41--2.87 times that fit. Blue circles show Source~4 at $T_0 + 36.2$~ks, centered on the afterglow (filled) and on the GCN~42733 position (open), with 68\% intervals. (b) Ultraviolet to near-infrared flux density of Image~2 from GCN Circulars (orange; open where the galaxy dominates the blend), Image~2 scaled by 2.64 (open blue), and the November constraints on Image~1 (filled blue): the UVOT $u$ excess (black outline), the MASTER-OAFA unfiltered limits and the galaxy-subtracted SPHEREx excesses or $2\sigma$ limits beside their predicted ranges (blue bars; Appendix~\ref{app:multiwavelength}). Marker shape gives the band. The shaded wedge extrapolates 2.64 times the early UVOT $u$ point with decay indices of 0.85--1.75. The dashed line fades the Mephisto $u$ limit on Image~2 \citep{GCN43134}, scaled by 2.64, with the shallowest decay index (0.85) to the epoch of the UVOT excess. Without differential extinction, a smoothly fading Image~1 would lie below its end. UVOT magnitudes are converted to AB, and no point is corrected for Galactic extinction. The photometry and its sources are listed in \texttt{data/gcn\_afterglow\_251214b.csv}.}
+\label{fig:afterglow}
+\end{figure*}
+
 \section{Multiwavelength Counterparts and the Galaxy at the Afterglow Position}
 \label{sec:multiwave}
 
 \subsection{Candidate X-Ray and Ultraviolet Counterparts of GRB\,251115A}
 \label{sec:multiwave-counterparts}
-
-If the two bursts are gravitationally lensed images of one event, then GRB\,251115A should have produced an afterglow near the sky position of GRB\,251214B, brighter by $\mu_1/\mu_2 \approx 2.6$--$2.8$ at equal times after trigger (modulo any differential dust extinction or microlensing). Afterglows have been proposed as an efficient route to identifying lensed GRBs \citep{Chen2022, Gao2022}. We examined the archival Swift-XRT and Swift-UVOT tile taken 10~hr after GRB\,251115A for this counterpart.
-
-In X-rays, Source~4 of GCN~42733 lies at $(\mathrm{R.A.}, \mathrm{Decl.}) = (330.2127^\circ, -9.1608^\circ)$ with a 90\% error radius of $14.1''$ \citep{GCN42733}, about $11''$ from the optical afterglow of GRB\,251214B and $7.3'$ off-axis. Re-extracting both bursts directly from the public XRT event files in identical $25''$ apertures across 0.3--10~keV resolves earlier discrepancies between four- and five-photon counts: Source~4 contains five photons centered on the afterglow position (expected background $0.50$) and six photons centered on the GCN~42733 position (background $0.43$). After applying the calibrated vignetting throughput off-axis ($0.88$--$0.89$ at 1--2~keV), its net count rate at $T_0 + 36.2$~ks is $(4.6\text{--}5.7) \times 10^{-3}$~counts~s$^{-1}$. Comparing this rate directly against the XRT light curve of GRB\,251214B interpolated to $T_0 + 36.2$~ks ($(4.7 \pm 0.9) \times 10^{-3}$~counts~s$^{-1}$) yields a count-rate ratio of $1.0$ (68\% interval $0.6$--$1.7$) at the afterglow center and $1.2$ ($0.8$--$2.0$) at the GCN position.
-
-The X-ray count-rate ratio lies below the prompt flux ratio, although five or six photons give a broad interval (Appendix~\ref{app:multiwavelength}). The two apertures share events. We also fit a joint Poisson model at the December position. We compared a November transient fixed to the prompt ratio times the December afterglow at equal age with a free November transient. We refit both models on 4,000 simulations from the constrained fit. The likelihood ratio gives $p=\xrtBare$ without a persistent source and $p=\xrtLens$ when both epochs include a common constant. With the constant allowed, setting the November transient to zero gives $p=\xrtSteady$. These tests condition on the estimated backgrounds and exposures. The later XRT data include the afterglow of GRB\,251214B, so testing for a steady underlying source requires modeling both contributions.
-
-In the simultaneous 1,039~s UVOT $u$-band frame at $T_0 + 10.05$~hr, a faint point-like excess ($u_{\rm AB} = 21.66 \pm 0.27$~mag) spans a $4 \times 4$-pixel cluster in the raw detector frame, consistent with the point-spread function (PSF) rather than a hot pixel. The local excess is $3$--$4\sigma$. To estimate how often a sky fluctuation could mimic it, we repeated the $1.5''$ search around 2,000 random positions in the same frame. The false-positive rate was $0.012$--$0.013$ after clipping faint field sources and $0.025$ without clipping. The flux at the candidate position decreased by $2.4\sigma$ between November~15 and December~14--15.
-
-Tying the UVOT and VLT frames to Gaia~DR4 places this UV excess $1.10'' \pm 0.44''$ at $\mathrm{PA} = 11^\circ$ from the GRB\,251214B afterglow in our primary solution, and $0.96'' \pm 0.40''$ at $\mathrm{PA} = 19^\circ$ in an independent check (Figure~\ref{fig:astrometry}). The measured offset is $2.4\sigma$. The two centroids lie on opposite sides of the galaxy.
-
-\subsection{Galaxy Morphology, Redshift Limits, and Lens Model}
-\label{sec:multiwave-galaxy}
-
-In the 2025 December~15 VLT/X-shooter acquisition frames, the emission at the burst position is better fit by two point sources than by one ($\Delta\chi^2 = 30.4$ in $z'$), separating the GRB\,251214B afterglow from a galaxy $0.55''$--$0.76''$ to the northeast. In the 2026 April~23 VLT/FORS2 $I$-band frames, the afterglow has faded and an extended galaxy remains. In LS~DR10, the galaxy has $z$-band magnitude $m_z = 21.12$~mag ($m_g = 23.70$~mag), has a photometric redshift of $z_{\rm phot} = 0.70 \pm 0.07$, and lies within an overdensity of roughly 17--33 galaxies at similar photometric redshift within $1'$--$2'$.
-
-An initial analysis characterized the galaxy as a passive elliptical with minor-to-major axis ratio $b/a = 0.85$ \citep{Buccellato2026}. However, the LS~DR10 catalog fits it with an exponential profile of $b/a = 0.49$ ($\mathrm{PA} = 47^\circ$), and fits of an exponential profile convolved with the PSF give $b/a = 0.44 \pm 0.08$ ($\mathrm{PA} = 47^\circ$) in LS~DR10 and $b/a = 0.39 \pm 0.09$ ($\mathrm{PA} = 33^\circ$) in FORS2; forcing $b/a = 0.85$ degrades both fits substantially ($\Delta\chi^2 = 18.6$ and $12.3$). Relative to this flattened disk, the GRB\,251214B afterglow lies $0.36''$--$0.50''$ from the center and within $4^\circ$ of the major axis, corresponding to $0.45$--$0.67$ effective radii ($r_e$), or $2.5$--$3.6$~kpc at $z = 0.70$. Pre-burst $g$-band light in LS~DR10 is displaced $0.48''$ from the red centroid at $\mathrm{PA} = 25^\circ$, on the side away from the afterglow, at $3.2\sigma$ against blank-sky injections (Figure~\ref{fig:astrometry}).
-
-Neither archival VLT spectrum establishes a spectroscopic redshift for the galaxy or the burst. Searching the 2,760~s FORS2 spectrum for Ca~\textsc{ii}~H and K, the G-band, H$\beta$, and Mg~$b$ across $0.55 < z < 0.90$ yields no significant detection after accounting for the redshift trials. At 1.88~hr after the Swift trigger for GRB\,251214B, \citet{GCN43097} detected the optical afterglow at $g = 20.63 \pm 0.09$~mag. At $z = 3.5$, Ly$\alpha$ shifts to $\approx 5470$~\AA, near the red edge of the $g$ band. Absorption shortward of Ly$\alpha$ therefore makes a substantially higher redshift unlikely. If the galaxy at $z_{\rm phot} \approx 0.7$ is the lens, we expect the background host to have $0.7 \lesssim z_{\rm spec} \lesssim 3.5$.
-
-The early UVOT $u$-band detection ($17.76 \pm 0.08$~mag in the UVOT system at 277--527~s, outshining the galaxy by $>4$~mag) places the Lyman limit below $\approx 3500$~\AA, implying a source redshift $z_s \lesssim 3$ \citep{GCN43105}. Our search of the public X-shooter spectrum for Mg~\textsc{ii} $\lambda\lambda 2796, 2803$ absorption finds no significant doublet, but because the galaxy supplied 60\%--85\% of the continuum light at 15.7~hr, the resulting upper limits on the equivalent width in the afterglow ($10$--$17$~\AA\ at $1.4 < z < 2.2$) would miss 92\%--98\% of typical long-GRB afterglows \citep{deUgartePostigo2012} and provide little leverage on the burst redshift (Appendix~\ref{app:multiwavelength}).
-
-We tested physical consistency with strong lensing using a singular isothermal ellipsoid \citep[SIE;][]{Kormann1994} with external shear placed at $z_l = 0.702$. To explore the model beyond the photometric bounds, we included source redshifts up to 4. For $z_s = 1.2$--$4.0$, the model reproduces two images at the positions of the candidate UV excess and the December afterglow with $\mu_1/\mu_2 = 2.64$ and $\Delta t = 29.2$~d for an Einstein radius $\theta_{\rm E} = 0.65''$--$0.73''$, velocity dispersion $\sigma_v = 197$--$262$~\kms, and external shear $\gamma_{\rm ext} = 0.015$--$0.023$ (compared with an estimated group shear of $0.015$). A simple singular isothermal sphere at $z_l = 0.70$ with a $1.1''$ image separation similarly predicts delays of 31--95~d for $z_s = 3$ down to $1$, comparable in scale to the observed delay for a galaxy at $z \approx 0.7$.
 
 \begin{figure}[t]
 \centering
@@ -238,21 +226,37 @@ We tested physical consistency with strong lensing using a singular isothermal e
 \label{fig:astrometry}
 \end{figure}
 
+If the two bursts are gravitationally lensed images of one event, then GRB\,251115A should have produced an afterglow near the sky position of GRB\,251214B, brighter by $\mu_1/\mu_2 \approx 2.6$--$2.8$ at equal times after trigger (modulo any differential dust extinction or microlensing). Afterglows have been proposed as an efficient route to identifying lensed GRBs \citep{Chen2022, Gao2022}. We examined the archival Swift-XRT and Swift-UVOT tile taken 10~hr after GRB\,251115A for this counterpart.
+
+In X-rays, Source~4 of GCN~42733 lies at $(\mathrm{R.A.}, \mathrm{Decl.}) = (330.2127^\circ, -9.1608^\circ)$ with a 90\% error radius of $14.1''$ \citep{GCN42733}, about $11''$ from the optical afterglow of GRB\,251214B and $7.3'$ off-axis. Re-extracting both bursts directly from the public XRT event files in identical $25''$ apertures across 0.3--10~keV resolves earlier discrepancies between four- and five-photon counts: Source~4 contains five photons centered on the afterglow position (expected background $0.50$) and six photons centered on the GCN~42733 position (background $0.43$). After applying the calibrated vignetting throughput off-axis ($0.88$--$0.89$ at 1--2~keV), its net count rate at $T_0 + 36.2$~ks is $(4.6\text{--}5.7) \times 10^{-3}$~counts~s$^{-1}$. Comparing this rate directly against the XRT light curve of GRB\,251214B interpolated to $T_0 + 36.2$~ks ($(4.7 \pm 0.9) \times 10^{-3}$~counts~s$^{-1}$) yields a count-rate ratio of $1.0$ (68\% interval $0.6$--$1.7$) at the afterglow center and $1.2$ ($0.8$--$2.0$) at the GCN position.
+
+The X-ray count-rate ratio lies below the prompt flux ratio, but five or six photons give a broad interval. A joint Poisson model of both epochs does not exclude the lensing prediction (Appendix~\ref{app:multiwavelength}). Figure~\ref{fig:afterglow} compares the November measurements with the afterglow of GRB\,251214B scaled by the prompt flux ratio.
+
+In the simultaneous 1,039~s UVOT $u$-band frame at $T_0 + 10.05$~hr, a faint point-like excess ($u_{\rm AB} = 21.66 \pm 0.27$~mag) spans a $4 \times 4$-pixel cluster in the raw detector frame, consistent with the point-spread function (PSF) rather than a hot pixel. The local excess is $3$--$4\sigma$. To estimate how often a sky fluctuation could mimic it, we repeated the $1.5''$ search around 2,000 random positions in the same frame. The false-positive rate was $0.012$--$0.013$ after clipping faint field sources and $0.025$ without clipping. The flux at the candidate position decreased by $2.4\sigma$ between November~15 and December~14--15. The excess is, however, brighter than lensing allows if the $u$-band afterglow of GRB\,251214B faded smoothly. The Mephisto limit of $u > 22.68$~mag (AB) at $T_0 + 2.9$~hr \citep{GCN43134}, scaled by $\mu_1/\mu_2 = 2.64$ and a decay index of at least $0.85$, implies that Image~1 was fainter than $\approx 2.8~\mu$Jy at 10~hr, whereas the excess is $7.9^{+2.2}_{-1.7}~\mu$Jy (Figure~\ref{fig:afterglow}). The filters do not cause this roughly $3\sigma$ tension. The Mephisto $u$ band (320--365~nm; \citealt{Yang2024}) lies within the UVOT $u$ band, and for afterglow spectral indices of 0.5--2 the two magnitudes differ by less than 0.03~mag. Nor does it rest on the decay index, because GRB\,251214B itself faded in $u$ with an index above 1.1 between 400~s and 2.9~hr. The comparison does assume that the prompt flux ratio holds in the ultraviolet. For a lens at $z \approx 0.7$, the observed $u$ band samples $\approx 2000$~\AA\ in the rest frame, and 1.1~mag more extinction there toward Image~2 than toward Image~1 would remove the tension. That corresponds to a difference in visual extinction of only $\Delta A_V \approx 0.3$--$0.4$~mag for Milky Way or Small Magellanic Cloud dust \citep{Gordon2003, Gordon2023}, well below the $A_V \approx 1$~mag estimated toward Image~2 (Appendix~\ref{app:multiwavelength}). The tension therefore constrains differential dust as much as it tests lensing. The existing data cannot measure such a difference, because Image~1 is detected in only one band, the SPHEREx bands sample the rest-frame near-infrared where extinction is weak, and five X-ray photons cannot reveal the accompanying absorption. The X-ray and ultraviolet comparisons also disagree in direction: the November X-ray rate falls below the prompt ratio, whereas the ultraviolet excess exceeds what the Mephisto limit allows. Differential dust toward Image~2 can reconcile the ultraviolet measurement but not the X-ray deficit, so at least one of the two November measurements may be noise or an unrelated source.
+
+Tying the UVOT and VLT frames to Gaia~DR4 places this UV excess $1.10'' \pm 0.44''$ at $\mathrm{PA} = 11^\circ$ from the GRB\,251214B afterglow in our primary solution, and $0.96'' \pm 0.40''$ at $\mathrm{PA} = 19^\circ$ in an independent check (Figure~\ref{fig:astrometry}). The measured offset is $2.4\sigma$. The two centroids lie on opposite sides of the galaxy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vlt.pdf}
+\caption{VLT observations of the field of GRB\,251214B from the public ESO archive (programmes 114.27PZ.015 and 114.27PZ.016). Top: X-shooter acquisition-camera $z'$ image from 2025 December~15 ($3 \times 20$~s; afterglow and galaxy) and FORS2 $I$-band image from 2026 April~23 ($2 \times 60$~s; afterglow faded). Both are registered to Gaia~DR4, lightly smoothed for display and shown as offsets from the galaxy center, north up and east left. Orange, blue and green ticks mark the UVOT afterglow position \citep{GCN43105}, the candidate Image~1 UV excess and the galaxy center, and gray dashed lines show the FORS2 slit from the image header. Bottom: pipeline-reduced X-shooter spectrum of the afterglow and galaxy (15.7~hr after GRB\,251214B) and FORS2 spectrum of the galaxy (2,760~s), binned, with $1\sigma$ errors in gray, strong telluric bands shaded and the expected wavelengths of Ca~\textsc{ii}~K and H, the G~band, H$\beta$ and Mg~$b$ at $z = 0.70$ dotted.}
+\label{fig:vlt}
+\end{figure*}
+
+\subsection{Galaxy Morphology, Redshift Limits, and Lens Model}
+\label{sec:multiwave-galaxy}
+
+In the 2025 December~15 VLT/X-shooter acquisition frames, the emission at the burst position is better fit by two point sources than by one ($\Delta\chi^2 = 30.4$ in $z'$), separating the GRB\,251214B afterglow from a galaxy $0.55''$--$0.76''$ to the northeast. In the 2026 April~23 VLT/FORS2 $I$-band frames, the afterglow has faded and an extended galaxy remains (Figure~\ref{fig:vlt}). In LS~DR10, the galaxy has $z$-band magnitude $m_z = 21.12$~mag ($m_g = 23.70$~mag), has a photometric redshift of $z_{\rm phot} = 0.70 \pm 0.07$, and lies within an overdensity of roughly 17--33 galaxies at similar photometric redshift within $1'$--$2'$.
+
+An initial analysis characterized the galaxy as a passive elliptical with minor-to-major axis ratio $b/a = 0.85$ \citep{Buccellato2026}. However, the LS~DR10 catalog fits it with an exponential profile of $b/a = 0.49$ ($\mathrm{PA} = 47^\circ$), and fits of an exponential profile convolved with the PSF give $b/a = 0.44 \pm 0.08$ ($\mathrm{PA} = 47^\circ$) in LS~DR10 and $b/a = 0.39 \pm 0.09$ ($\mathrm{PA} = 33^\circ$) in FORS2; forcing $b/a = 0.85$ degrades both fits substantially ($\Delta\chi^2 = 18.6$ and $12.3$). Relative to this flattened disk, the GRB\,251214B afterglow lies $0.36''$--$0.50''$ from the center and within $4^\circ$ of the major axis, corresponding to $0.45$--$0.67$ effective radii ($r_e$), or $2.5$--$3.6$~kpc at $z = 0.70$. Pre-burst $g$-band light in LS~DR10 is displaced $0.48''$ from the red centroid at $\mathrm{PA} = 25^\circ$, on the side away from the afterglow, at $3.2\sigma$ against blank-sky injections (Figure~\ref{fig:astrometry}).
+
+Neither archival VLT spectrum establishes a spectroscopic redshift for the galaxy or the burst. Searching the 2,760~s FORS2 spectrum for Ca~\textsc{ii}~H and K, the G-band, H$\beta$, and Mg~$b$ across $0.55 < z < 0.90$ yields no significant detection after accounting for the redshift trials. At 1.88~hr after the Swift trigger for GRB\,251214B, \citet{GCN43097} detected the optical afterglow at $g = 20.63 \pm 0.09$~mag. At $z = 3.5$, Ly$\alpha$ shifts to $\approx 5470$~\AA, near the red edge of the $g$ band. Absorption shortward of Ly$\alpha$ therefore makes a substantially higher redshift unlikely. If the galaxy at $z_{\rm phot} \approx 0.7$ is the lens, we expect the background host to have $0.7 \lesssim z_{\rm spec} \lesssim 3.5$.
+
+The early UVOT $u$-band detection ($17.76 \pm 0.08$~mag in the UVOT system at 277--527~s, outshining the galaxy by $>4$~mag) places the Lyman limit below $\approx 3500$~\AA, implying a source redshift $z_s \lesssim 3$ \citep{GCN43105}. The public X-shooter spectrum (Figure~\ref{fig:vlt}) shows no significant Mg~\textsc{ii} $\lambda\lambda 2796, 2803$ absorption, but the galaxy supplied 60\%--85\% of the continuum at 15.7~hr, so the limits would miss most long-GRB absorbers (Appendix~\ref{app:multiwavelength}).
+
+We tested physical consistency with strong lensing using a singular isothermal ellipsoid \citep[SIE;][]{Kormann1994} with external shear placed at $z_l = 0.702$. To explore the model beyond the photometric bounds, we included source redshifts up to 4. For $z_s = 1.2$--$4.0$, the model reproduces two images at the positions of the candidate UV excess and the December afterglow with $\mu_1/\mu_2 = 2.64$ and $\Delta t = 29.2$~d for an Einstein radius $\theta_{\rm E} = 0.65''$--$0.73''$, velocity dispersion $\sigma_v = 197$--$262$~\kms, and external shear $\gamma_{\rm ext} = 0.015$--$0.023$ (compared with an estimated group shear of $0.015$). A simple singular isothermal sphere at $z_l = 0.70$ with a $1.1''$ image separation similarly predicts delays of 31--95~d for $z_s = 3$ down to $1$, comparable in scale to the observed delay for a galaxy at $z \approx 0.7$.
+
 The SIE model with external shear has seven free parameters and six observables. The fit therefore illustrates one possible geometry. The revised disk-like light profile ($b/a \approx 0.4$) is substantially flatter than the mass distribution of the model ($b/a = 0.78$), and previously noted estimates of optical and X-ray dust extinction do not distinguish a lens from a host (Appendix~\ref{app:multiwavelength}).
-
-\subsection{Archival Multiwavelength Coverage and SPHEREx Limits}
-\label{sec:multiwave-coverage}
-
-We searched public archives for independent observations capable of detecting the counterpart of the other burst at a matched epoch. Fermi-LAT detected GRB\,251115A \citep{GCN42696}, but GRB\,251214B lay $97^\circ$ off-axis at onset and remained outside the $70^\circ$ LAT field of view for the first 3,000~s, preventing any GeV comparison. ZTF has a 24~d observing gap covering GRB\,251115A (2025 November~10 to December~4), and no archival pointed X-ray observations cover the field apart from the Swift visits. The MASTER-OAFA robotic telescope \citep{Lipunov2010} imaged the region 80 and 101~s after GRB\,251115A to limiting magnitudes of $18.6$ and $19.0$~mag \citep{GCN42694}, where lensing predicts an optical afterglow of $\approx 16$~mag ($2.64$ times the early UVOT brightness of GRB\,251214B). The published MASTER coverage map places the southern frame edge $\approx 4.4'$ north of the position, but that map may be schematic, so only direct inspection of the raw frames can establish whether the position was imaged.
-
-SPHEREx, which surveys the sky across 102 bands from $0.75$ to $5.0~\mu$m with $6.2''$ pixels \citep{Bock2026}, provides public near-infrared imaging of the field within hours of GRB\,251115A, covering the position at $T_0 + 3.57$, $13.4$, and $106$~hr as well as $16$--$50$~hr pre-burst. Using forced PSF photometry on the calibrated Level-2 images \citep{Akeson2026}, anchored to three Two Micron All Sky Survey (2MASS) field stars ($\approx 10\%$ flux agreement; \citealt{Skrutskie2006}) and subtracting the pre-burst galaxy baseline, we find marginal brightening at $3.57$~hr ($+141 \pm 75~\mu$Jy at $1.55~\mu$m, $+1.9\sigma$; $+400 \pm 230~\mu$Jy at $4.33~\mu$m, $+1.7\sigma$) and no excess at $13.4$ or $106$~hr (Appendix~\ref{app:multiwavelength}).
-
-Scaling the galaxy-subtracted near-infrared flux of GRB\,251214B from its 15.7~hr X-shooter spectrum by $\mu_1/\mu_2 = 2.64$ and plausible optical decay and spectral indices \citep{GCN43097, GCN43124, GCN43131, GCN43134} yields a broad lensing prediction due to uncertainties in the near-infrared color of the galaxy. Across all six post-burst SPHEREx measurements, the faint end of the lensing prediction fits as well as no transient source ($\chi^2 = 11.0$ vs.\ $11.2$ for six points), whereas the geometric midpoint of the prediction is disfavored ($\chi^2 = 33.3$). SPHEREx therefore neither detects nor rules out candidate Image~1, but it disfavors the brighter half of the range predicted for a near-infrared afterglow.
-
-\section{Discussion}
-\label{sec:discussion}
-
-Table~\ref{tab:summary} summarizes the tests of the lensing hypothesis. The prompt light curves and spectra agree closely, but the imaging also supports an ordinary host galaxy for GRB\,251214B.
 
 \begin{table*}[t]
 \centering
@@ -270,7 +274,7 @@ Dimmed controls & \cellR{$\rateReplay\%$ for unrelated pairs at the reported cut
 Flux ratio vs.\ energy & \cellR{$\mu_1/\mu_2 = 2.64 \pm 0.23$ (face-on NaI, $p = 0.45$); $2.75$ ($2.56$--$2.98$, all NaI)} & \cellA{Consistent with achromatic lensing across 8--320~keV.} \\
 Joint spectrum & \cellR{Shared Band shape ($E_{\rm peak} = 41$~keV), $p = 0.56$; same pulse-to-pulse softening} & \cellA{Consistent, though modest discriminating power at $\approx 2{,}100$ counts.} \\
 XRT (Source~4) & \cellR{Count-rate ratios at the afterglow and Source~4 centers, respectively, $1.0$ ($0.6$--$1.7$) and $1.2$ ($0.8$--$2.0$)} & \cellA{Lower than the prompt ratio, with large counting uncertainty.} \\
-UVOT (Image~1) & \cellR{$u_{\rm AB} = 21.66 \pm 0.27$~mag at $1.0''$--$1.1''$ offset; sky null $p = 0.012$--$0.025$; $2.4\sigma$ fade} & \cellA{Suggestive ($3$--$4\sigma$ local excess) on opposite side of galaxy; not decisive.} \\
+UVOT (Image~1) & \cellR{$u_{\rm AB} = 21.66 \pm 0.27$~mag at $1.0''$--$1.1''$ offset; sky null $p = 0.012$--$0.025$; $2.4\sigma$ fade} & \cellA{Suggestive ($3$--$4\sigma$ local excess) on opposite side of galaxy; brighter than the Mephisto $u$ limit allows unless Image~2 suffers $\gtrsim 1$~mag more ultraviolet extinction.} \\
 SPHEREx (Image~1) & \cellR{$+1.9\sigma$ and $+1.7\sigma$ at $3.57$~hr, null at $13.4$~hr ($\chi^2 = 11.0$ faint lensing vs.\ $11.2$ null)} & \cellA{Neutral at faint end; disfavors bright near-infrared afterglow predictions.} \\
 Galaxy morphology & \cellR{Disk-like ($b/a = 0.39$--$0.49$); Image~2 on major axis at $0.45$--$0.67~r_e$ (0.9\% chance alignment)} & \cellA{Fully consistent with an ordinary host galaxy; weakens elliptical-lens interpretation.} \\
 Redshifts & \cellR{Galaxy $z_{\rm phot} = 0.70 \pm 0.07$; burst $z_s \lesssim 3$; no spectroscopic lines detected} & \cellA{The redshift ordering of the galaxy and burst is unknown.} \\
@@ -279,6 +283,18 @@ Chance coincidence & \cellR{GBM pairs, $\sigJoint\sigma$ for separate cuts and $
 \end{tabular}
 \end{table*}
 
+\subsection{Archival Multiwavelength Coverage and SPHEREx Limits}
+\label{sec:multiwave-coverage}
+
+We searched public archives for observations that could detect the counterpart of the other burst at a matched epoch. GRB\,251214B lay outside the LAT field of view for the first 3,000~s, preventing a GeV comparison. ZTF has a 24~d gap covering GRB\,251115A (2025 November~10 to December~4), and no pointed X-ray observations cover the field apart from the Swift visits. The MASTER-OAFA robotic telescope \citep{Lipunov2010} imaged the region 80 and 101~s after GRB\,251115A to $18.6$ and $19.0$~mag \citep{GCN42694}, where lensing predicts an optical afterglow near 17.0~mag (AB). The published coverage map places the southern frame edge $\approx 4.4'$ north of the position, but only the raw frames can establish whether the position was imaged.
+
+SPHEREx, which surveys the sky in 102 bands from $0.75$ to $5.0~\mu$m with $6.2''$ pixels \citep{Bock2026}, covered the position $3.57$, $13.4$ and $106$~hr after GRB\,251115A and $16$--$50$~hr before it. Forced PSF photometry on the calibrated images \citep{Akeson2026}, after subtracting the pre-burst galaxy, shows marginal brightening at $3.57$~hr ($+1.9\sigma$ at $1.55~\mu$m and $+1.7\sigma$ at $4.33~\mu$m) and no excess later (Appendix~\ref{app:multiwavelength}). Scaling the near-infrared afterglow of GRB\,251214B by $\mu_1/\mu_2 = 2.64$ gives a broad prediction, because the near-infrared color of the galaxy is uncertain. The faint end of that prediction fits the six measurements as well as no transient ($\chi^2 = 11.0$ vs.\ $11.2$), whereas its geometric midpoint is disfavored ($\chi^2 = 33.3$). SPHEREx therefore neither detects nor rules out candidate Image~1 but disfavors the brighter predictions (Figure~\ref{fig:afterglow}).
+
+\section{Discussion}
+\label{sec:discussion}
+
+Table~\ref{tab:summary} summarizes the tests of the lensing hypothesis. The prompt light curves and spectra agree closely, but the imaging also supports an ordinary host galaxy for GRB\,251214B.
+
 \subsection{Strong Lens versus Ordinary Host Galaxy}
 \label{sec:disc-host}
 
@@ -286,59 +302,21 @@ The galaxy at the afterglow position admits two physically distinct interpretati
 
 Taken on their own, the optical imaging data fit an ordinary host galaxy at least as well as a gravitational lens. The galaxy is an inclined disk ($b/a \approx 0.4$--$0.5$) rather than a round passive elliptical, and the GRB\,251214B afterglow lies along its major axis at roughly half an effective radius ($2.5$--$3.6$~kpc). Using the formalism of \citet{Bloom2002} based on galaxy number counts, the probability of chance alignment with a galaxy this bright at this angular offset is $0.9\%$. Several teams proposed this galaxy as the host of GRB\,251214B \citep{GCN43095, GCN43123, GCN43131}. Although a disk galaxy can still act as a strong lens, this morphology removes the support previously drawn from matching a round elliptical light profile to an isothermal mass model.
 
-\subsection{Retrospective Tests of Chance Coincidence}
-\label{sec:disc-chance}
-
-The discovery report evaluated the waveform match for a pair selected in a sky search (Section~\ref{sec:selection}). If the original ranking already favored similar light curves, counting that similarity again would overstate the evidence. The available record does not resolve this question.
-
-We instead asked how often unrelated bursts could match this pair in position, delay and waveform under two explicit rules. One requires three waveform measurements to meet separate thresholds. The other combines all the measurements in a single score (Figure~\ref{fig:significance}). We chose both rules after examining the candidate. Their two-sided Gaussian equivalents describe the sensitivity of the result to this choice.
-
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\figwidth]{figures/control_rank.pdf}
-\caption{Retrospective estimates for pairs with two GBM triggers. Diamonds give the equivalents of bounds on the probability of passing the sky and delay test together with three waveform cuts or with correlation alone. The lower groups show a joint score with two choices of binning. Each line connects two estimates for one split of the controls. Circles and squares show the two assignments of the halves to training and testing. Different splits reuse the same control bursts.}
+\caption{Retrospective estimates for pairs with two GBM triggers. Diamonds bound the chance of passing the sky and delay test with three light-curve cuts or with correlation alone. The lower groups use a joint score with two binnings. Each line joins the two assignments (circles and squares) of one split of the controls into training and testing halves, and the splits reuse the same controls.}
 \label{fig:significance}
 \end{figure}
 
-We combined the Fermi-GBM burst catalog \citep{vonKienlin2020} and the Swift GRB table through 2025. We excluded bursts with measured $T_{90} \le 2$~s and retained bursts of unknown duration ($\nLongBursts$ bursts in total). For delays of 1~d to 1~yr, $\nOverlapPairs$ pairs have overlapping nominal 99\% localization regions with the GBM systematic error of \citet{Connaughton2015}. Applying the historical rates for 279 controls in Section~\ref{sec:prompt-null} to those pairs gives $\lamOverlap$ expected matches, or $\lamOverlapMulti$ if we apply the multi-pulse rate to every pair.
+\subsection{Retrospective Tests of Chance Coincidence}
+\label{sec:disc-chance}
 
-\begin{table*}[t]
-\centering
-\caption{Historical sensitivity estimates for the expected number $\lambda$ of unrelated long-GRB pairs, separated by 1~d to 1~yr, whose prompt light curves match as closely as those of GRB\,251115A and GRB\,251214B, for a search defined by delay and sky position (Section~\ref{sec:disc-chance}). $N_{\rm pair}$ counts the pairs from the Fermi-GBM burst catalog and the Swift GRB table before 2026 that pass the positional criterion. The long sample includes unknown durations. The $6$--$25$~s cut differs from the control selection. GBM-only localizations add a systematic uncertainty of $1.8^\circ$ \citep{Goldstein2020}, $3.7^\circ$ \citep{Connaughton2015}, or $6^\circ$ with the radius tripled \citep{Hurley2013} in quadrature to the catalog statistical radius, scaled to 99\% containment. $\lambda_{\rm all}$ uses the dimmed-GBM false-match rates of $\rateTrig\%$ and $\rateOnset\%$ per pair, and $\lambda_{\rm multi}$ the multi-pulse rate of $\rateMulti\%$ applied to the same set of pairs. Significances $\sigma$ are two-sided, from $p = 1 - e^{-\lambda}$, and span the onset-aligned to the multi-pulse rate; the last column multiplies $p$ by the XRT factor ($\pXrt$). In the two lower blocks, which use the $3.7^\circ$ systematic, parentheses give the expected number of chance positional overlaps. The last block ranks pairs by the product of the delay density for singular-isothermal-sphere galaxy lenses \citep{Choi2007} at $z_s = 2$ and the inverse chance-overlap probability; $a$ is the count slope of the magnification bias toward detection of the fainter image ($a = 0$ for none, $1.5$ for Euclidean counts).}
-\label{tab:windowed}
-\input{tables/windowed_trials.tex}
-\end{table*}
+We asked how often unrelated bursts could match this pair in position, delay and light curve under two explicit rules (Figure~\ref{fig:significance}; Appendix~\ref{app:significance}). One requires three light-curve measurements to meet separate thresholds. The other combines all the measurements in a single score. We chose both rules after examining the candidate. Their two-sided Gaussian equivalents describe the sensitivity of the result to this choice.
 
-Among $\nPrecisePairs$ pairs whose 99\% radii sum to at most $\sumRadii^\circ$, only GRB\,251115A and GRB\,251214B overlap. For independent isotropic positions we expect $\nPreciseChance$ overlaps. With a constant waveform rate and a Poisson approximation, the chance of at least one joint match is $\pFlat$ ($\sigFlat\sigma$). Substituting the multi-pulse rate for every pair gives $\pFlatMulti$ ($\sigFlatMulti\sigma$). We did not classify the catalog by pulse count.
+For pairs with two GBM triggers, we approximated each localization by a circular Gaussian and weighted the angular separation by the density of galaxy-lens delays. Summing over all eligible pairs the sky area that reaches the observed score, and multiplying by the rate of dimmed controls that pass the three light-curve cuts, bounds the chance of one or more such matches at $\sigJoint\sigma$. Training a single score on half of the control bursts and testing it on the other half gives $\sigHeld\sigma$ across five random splits, or $\sigPool\sigma$ if we pool the two sparsely populated bins above $r = 0.8$. Both rules use thresholds set by this pair, and both assume that the controls represent the light curves of the whole catalog. Neither calibrates the original search. Calculations over all overlapping pairs in the Fermi and Swift catalogs, including the X-ray coincidence and the factor products of the discovery report, are in Appendix~\ref{app:significance}. We exclude the XRT and UVOT coincidences from these estimates.
 
-We also ranked overlapping pairs by the lens delay density divided by the chance of overlap. We modeled singular isothermal spheres using the early-type velocity distribution of \citet{Choi2007}, weighted lens redshifts by optical depth and varied the source redshift from 1.2 to 4. We drew source positions uniformly in area within the Einstein radius or weighted them by the magnification of the fainter image. The median delays span $\delayMedians$~d.
-
-We used catalog trigger times for all pairs. For a sum of radii $R$, the chance of overlap is $(1-\cos R)/2$. Summing this probability over pairs whose score reaches the observed score gives the expected number of chance overlaps. The ranking reduces this expectation by a factor of $\delayGain$ relative to the fixed precision cut. The corresponding joint probability is $\pGamma$ ($\sigGamma\sigma$), or $\pGammaMulti$ ($\sigGammaMulti\sigma$) if we substitute the multi-pulse rate throughout.
-
-Table~\ref{tab:windowed} summarizes these calculations with the historical waveform rates. The XRT team listed Source~4 before GRB\,251214B occurred \citep{GCN42733}. This chronology makes the positional agreement informative. The catalog ranking, however, uses overlap of nominal 99\% regions, whereas the historical factor $\pXrt$ divides the summed area of six XRT circles by the area of the LAT 90\% circle. One of the six lies outside that circle. Clipping the disks gives $\xrtDisk$ for a uniform position in the LAT circle and $\xrtCentral$ if we restrict the position to offsets no larger than observed. In the available November tile, a $25''$ aperture contained at least five photons over a fraction $\xrtMap$ of the LAT circle with at least 90\% of the exposure at the December position. These tests use different conditioning. The appropriate conditional probability depends on the accepted sky area, follow-up coverage and local source density \citep{Evans2023}.
-
-Multiplication by the historical XRT factor gives formal equivalents of $\sigFlatXrt\sigma$ and $\sigGammaXrt\sigma$ for the flat and ranked examples, respectively. Both ranges include the multi-pulse substitution. We assign neither product a global interpretation. The UVOT blank-sky probabilities ($\pUvot$ and $\pUvotBlind$) need validation at comparable galaxy positions. We therefore exclude XRT and UVOT from the gamma-ray significance estimates below.
-
-The original five-factor product gives $\sigFive\sigma$ ($p=\pFive$). It combines the reported probability for the maximum search score ($\pGlobal$), the XRT area ratio ($\pXrt$), the waveform and hardness rank ($\pWave$), the delay factor ($\pDelay$) and the clipped UVOT probability ($\pUvot$). For two independent uniform times over an interval $T$, the probability of a separation at most $t$ is $1-(1-t/T)^2$. The original calculation used $T=6{,}723$~d. Omitting this factor gives $\sigNoDelay\sigma$. Changing the waveform rate reduces the three-factor result from $\sigBaseXrt\sigma$ to $\sigNullXrt\sigma$.
-
-Even for independent tests, a product of tail probabilities for thresholds chosen from the data needs its own null distribution. We also lack the inputs to the original ranking. Multiplying the reported probability for the maximum by the XRT term alone gives $\sigTrialsXrt\sigma$. Earlier estimates using Fisher's method span $\sigFisher\sigma$ ($\sigFisherDelay\sigma$ with delay, \citealt{Mathur2026}), and adjustments for tiling and delay give $\sigAdjusted\sigma$. None reproduces the full selection under the null.
-
-Some Swift positions come from X-ray afterglows, and some pairs lack two GBM triggers. We therefore repeated the calculation for pairs with two GBM triggers, retaining external localizations. A grazing overlap and a central coincidence have equal weight under the overlap cut. To use the measured angular separation $d$, we approximated each localization by a circular Gaussian. For summed variance per coordinate $v$ and lens delay density $f$, we used the score
-\[
-  S = f(\Delta t)\exp[-d^2/(2v)]/v .
-\]
-We used the catalog radii as in Table~\ref{tab:windowed} and assigned a nominal 90\% radius of $2''$ to zero entries. At fixed delay and radii, the positions that reach the observed score form a circular cap. We took the largest such cap over the nine delay models for each pair, counting the union once.
-
-We summed the cap fractions of the sky over eligible pairs and multiplied by the measured rate of waveform matches. This gives an expected count and an upper bound on the chance of one or more matches for independent isotropic positions and a common waveform rate independent of position. With the same lag grid for the candidate and controls, the bound corresponds to $\sigJoint\sigma$. Using correlation alone at the lag of minimum two-band deviance gives $\sigCorr\sigma$. Both calculations use thresholds set by this pair.
-
-For a single ranking statistic, we multiplied $S$ by the ratio of the frequencies of simulated copies of one burst and unrelated pairs in bins of correlation and two-band deviance. We fixed the ratio of net counts to that of the candidate and minimized the deviance over the same grid of lags. We divided the correlation at $0$, $0.2$, $0.4$, $0.6$, $0.7$, $0.8$ and $0.9$, and the deviance at $123$, $184.5$ and $246$. We added half a count per bin to each training histogram before normalizing it. We estimated the ratio on one half of the control bursts and measured the frequencies of unrelated pairs on the other half. For each bin, we integrated the cap area that reaches the observed joint score and weighted it by the frequency of unrelated pairs in that bin. A better waveform match can thus compensate for a poorer positional match.
-
-We exchanged the two halves in each of five random splits. The resulting bounds give $\sigHeld\sigma$ across splits. Pooling the two sparsely populated bins above $r=0.8$ at each deviance gives $\sigPool\sigma$. This sensitivity limits the precision with which the controls can establish the rarity of the candidate.
-
-\subsection{Comparison with Earlier Candidates}
-\label{sec:disc-record}
-
-Earlier candidates involved echoes within a single trigger, with delays of milliseconds to seconds. Independent analyses found discrepancies in pulse shape or energy-dependent flux ratios in several of those candidates \citep{Mukherjee2021, Mukherjee2024, Zhao2025}. For GRB\,251115A and GRB\,251214B, the two triggers are 29.2~d apart, a delay characteristic of the galaxy-scale lenses discussed by \citet{Mao1992} and sought in catalog searches \citep{Veres2009, Ahlgren2020, Ryczanowski2026}. Monitoring galaxy groups and clusters could extend these searches to real-time surveys \citep{Ryczanowski2023}. The pulse shapes and spectral evolution agree within the precision of the GBM data. As in \citet{Ahlgren2020}, most close matches among unrelated bright controls have smooth, single-pulse profiles. Small-scale jet structure could produce some chromaticity even in a lensed pair \citep{Levan2025}.
+The discovery report evaluated the light-curve match for a pair selected in a sky search (Section~\ref{sec:selection}). If the original ranking already favored similar light curves, counting that similarity again would overstate the evidence. The available record does not resolve this question.
 
 \subsection{Time-Delay Cosmography}
 \label{sec:cosmography}
@@ -350,38 +328,7 @@ If lensing is confirmed, the two triggers give a precise clock for measuring the
 \]
 where $c$ is the speed of light and $D_l$, $D_s$ and $D_{ls}$ are angular diameter distances from observer to lens, observer to source and lens to source. At fixed redshifts and density parameters, $D_{\Delta t}\propto H_0^{-1}$.
 
-A singular isothermal sphere (SIS) illustrates how the prompt amplitudes and later imaging enter this measurement. Let $R=|\mu_1/\mu_2|$ be the prompt flux ratio, assuming negligible differential microlensing. Let $\Delta\theta$ be the angular separation in radians of the two images of the burst site. Resolved host structure could help locate these sites through a lens model. The separation of the host centroids need not equal $\Delta\theta$.
-
-For a source offset $\beta$ inside the Einstein radius $\theta_{\rm E}$, the two images lie at $\beta\pm\theta_{\rm E}$ along the source axis. Their absolute magnifications are $\theta_{\rm E}/\beta\pm1$. Thus $\Delta\theta=2\theta_{\rm E}$ and $\beta/\theta_{\rm E}=(R-1)/(R+1)$. The potential difference $|\Delta\phi|=2\theta_{\rm E}\beta$ gives
-\[
- D_{\Delta t}^{\rm SIS} =
- \frac{2c\,\Delta t}{(\Delta\theta)^2}\frac{R+1}{R-1}.
-\]
-For $\Delta t=29.2348$~d and $R=2.64\pm0.23$, this gives $D_{\Delta t}^{\rm SIS}\simeq \sisDistance\,{\rm Gpc}\,(1''/\Delta\theta)^2$. The $1''$ scale is illustrative. The November UV excess remains a tentative identification of Image~1.
-
-For independent measurement errors and a fixed SIS model, first-order propagation gives
-\[
-\begin{aligned}
-\left(\frac{\sigma_D}{D_{\Delta t}}\right)^2 &\simeq
-\left(\frac{\sigma_t}{\Delta t}\right)^2
-+ \left(\frac{2\sigma_R}{R^2-1}\right)^2 \\
-&\quad + \left(\frac{2\sigma_\theta}{\Delta\theta}\right)^2 ,
-\end{aligned}
-\]
-where the uncertainties refer to distance, delay, flux ratio and separation, respectively. The flux ratio alone contributes $\sisRatioError\%$. For example, a 1\% uncertainty in $\Delta\theta$ contributes 2\% to the distance uncertainty. The 20~ms timing uncertainty contributes only $8\times10^{-9}$ in fractional terms.
-
-The mass-sheet degeneracy persists even with perfect relative astrometry and photometry \citep{Falco1985, Birrer2024}. For a single source redshift, consider the transformation of the dimensionless surface mass density $\kappa$ and angular source position $\boldsymbol{\beta}$
-\[
- \kappa_\lambda(\boldsymbol{\theta}) =
- \lambda\kappa(\boldsymbol{\theta})+1-\lambda,\qquad
- \boldsymbol{\beta}_\lambda=\lambda\boldsymbol{\beta}.
-\]
-This transformation preserves the image positions and flux ratio. Here $\boldsymbol{\theta}$ is the angular position on the sky and $\lambda>0$ is the mass-sheet parameter. Each magnification scales as $\lambda^{-2}$ and the Fermat potential difference scales as $\lambda$. The same measured delay then implies
-\[
- D_{\Delta t,\lambda}=D_{\Delta t}/\lambda,\qquad
- H_{0,\lambda}=\lambda H_0 .
-\]
-Resolved arcs could constrain the lens geometry. Assessing whether a 10\% measurement of $H_0$ is feasible would also require both redshifts, stellar kinematics of the lens and an estimate of the convergence from matter along the line of sight.
+For a singular isothermal sphere, the prompt flux ratio $R = 2.64 \pm 0.23$ and the angular separation $\Delta\theta$ of the two images of the burst site fix $|\Delta\phi|$, giving $D_{\Delta t}^{\rm SIS}\simeq \sisDistance\,{\rm Gpc}\,(1''/\Delta\theta)^2$ (Appendix~\ref{app:cosmography}). The flux ratio alone contributes $\sisRatioError\%$ to the uncertainty, and the 20~ms timing uncertainty is negligible. The $1''$ scale is illustrative, because the November UV excess remains a tentative identification of Image~1. The mass-sheet degeneracy \citep{Falco1985} rescales $H_0$ without changing the image positions or flux ratio, so a 10\% measurement of $H_0$ would also require both redshifts, stellar kinematics of the lens and an estimate of the convergence along the line of sight.
 
 \subsection{Observational Tests and Search Calibration}
 \label{sec:disc-next}
@@ -390,9 +337,9 @@ Four tests could distinguish the lens and host interpretations or clarify how of
 
 \begin{enumerate}
 \item \textit{Spectroscopy of the galaxy and northern blue component.} A slit across the galaxy nucleus, the northern $g$-band excess and the candidate Image~1 position could separate their spectra. Observations covering 5000--7800~\AA\ with Keck or the VLT could measure the galaxy redshift from Ca~\textsc{ii}~H and K and the 4000~\AA\ break. A higher redshift for the blue component would identify a background source. A common redshift would favor a single host galaxy.
-\item \textit{High-resolution imaging.} Deep optical and near-infrared images from the Hubble Space Telescope (HST) or the James Webb Space Telescope (JWST) could reveal arcs or repeated structure on opposite sides of the galaxy. Matching features at a common background redshift would help distinguish lensed images of the host from star-forming knots in the foreground disk.
-\item \textit{Early MASTER-OAFA imaging.} The raw frames taken 80 and 101~s after GRB\,251115A could establish whether the burst position fell on the detector. If it did, a nondetection to $18.6$--$19.0$~mag would challenge the prediction of an afterglow near 16~mag, subject to uncertainties in color and differential extinction.
-\item \textit{End-to-end simulations of the catalog search.} Calibrating the global false-alarm probability requires the original ranking code and the criteria for advancing pairs to follow-up. Simulated unlensed catalogs should reproduce the localization uncertainties, observing coverage and all selection steps. The dimmed controls test the waveform cuts for bursts at the observed count levels.
+\item \textit{High-resolution imaging.} Deep optical and near-infrared images from the Hubble Space Telescope (HST) or the James Webb Space Telescope (JWST) could reveal arcs or repeated structure on opposite sides of the galaxy. Matching features at a common background redshift would help distinguish lensed images of the host from star-forming knots in the foreground disk. Multiband colors of two host images would also measure any difference in dust extinction between the two light paths.
+\item \textit{Early MASTER-OAFA imaging.} The raw frames taken 80 and 101~s after GRB\,251115A could establish whether the burst position fell on the detector. If it did, a nondetection to $18.6$--$19.0$~mag would challenge the prediction of an afterglow near 17.0~mag (AB), subject to uncertainties in color and differential extinction.
+\item \textit{End-to-end simulations of the catalog search.} Calibrating the global false-alarm probability requires the original ranking code and the criteria for advancing pairs to follow-up. Simulated unlensed catalogs should reproduce the localization uncertainties, observing coverage and all selection steps. The dimmed controls test the light-curve cuts for bursts at the observed count levels.
 \end{enumerate}
 
 Solar conjunction limits the observing season. The 2026 Paranal window ended on December~7. The HST and Keck windows close on December~18 and 19, respectively. In 2027 the field becomes accessible to the VLT on April~19, HST on April~23, Keck on May~11 and JWST on May~16 (Appendix~\ref{app:significance}).
@@ -400,15 +347,15 @@ Solar conjunction limits the observing season. The 2026 Paranal window ended on 
 \section{Conclusions}
 \label{sec:conclusions}
 
-GRB\,251115A and GRB\,251214B ranked first in the Fermi and Swift sky search. The December afterglow lies just $\latOffset'$ from the center of the November LAT localization, well within its $0.36^\circ$ error radius. The prompt emission provides a further test of the lensing hypothesis. Both bursts show a broad first pulse, a deep minimum, a narrow second pulse and a soft tail. The reported correlation in 256~ms bins rose from $r_{256}=0.815$ for GBM alone to $0.966$ when we used Swift-BAT for the fainter burst.
+GRB\,251115A and GRB\,251214B ranked first in the Fermi and Swift sky search, and the December afterglow lies $\latOffset'$ from the center of the November LAT localization. Both bursts show a broad first pulse, a deep minimum, a narrow second pulse and a soft tail. The correlation in 256~ms bins rose from $r_{256}=0.815$ for GBM alone to $0.966$ when we used Swift-BAT for the fainter burst.
 
-The timing and spectra reinforce the light-curve match. Fitting the two pulses separately gives relative shifts that differ by only $\pulseDifference$~ms. One barycentric delay of $\Delta t=29.2348$~d ($2{,}525{,}886.47\pm0.02$~s) aligns both pulses with no measurable stretch ($s=1.01\pm0.03$ within GBM). Despite the different peak energies in the preliminary GCN Circulars, a single Band spectral shape with $E_{\rm peak}=41$~keV fits both bursts ($p=0.56$). The flux ratio is consistent with a constant across 8--320~keV, with $\mu_1/\mu_2=2.64\pm0.23$ from count ratios and $2.75$ ($2.56$--$2.98$) from response-folded fits.
+One barycentric delay of $\Delta t=29.2348$~d aligns both pulses, which fitted separately give shifts that differ by only $\pulseDifference$~ms, with no measurable stretch ($s=1.01\pm0.03$). A single Band spectral shape fits both bursts ($p=0.56$), and the flux ratio is consistent with a constant $\mu_1/\mu_2=2.64\pm0.23$ across 8--320~keV.
 
-The archival X-ray and ultraviolet observations provide weaker evidence. In the November Swift-XRT tile, the count-rate ratio relative to the December afterglow at the same age is $1.0$ at the afterglow position and $1.2$ at the Source~4 position. Both estimates fall below the prompt ratio, but the overlapping apertures contain only five and six photons, respectively. The November UVOT excess lies $1.0''$--$1.1''$ north of the December afterglow. A search of blank sky gives a false-positive rate of $1.2\%$--$2.5\%$. SPHEREx disfavors the brighter predicted afterglows but permits either a faint counterpart or no transient.
+The archival X-ray and ultraviolet observations provide weaker evidence. The November Swift-XRT count rate at the December position is $1.0$--$1.2$ times that of the December afterglow at the same age, below the prompt ratio but from only five or six photons. The November UVOT excess lies $1.0''$--$1.1''$ north of the December afterglow, with a blank-sky false-positive rate of $1.2\%$--$2.5\%$, but it is brighter than the Mephisto $u$ limit on GRB\,251214B allows for a lensed image unless the dust toward Image~2 dims its ultraviolet light by about 1~mag more. SPHEREx disfavors the brighter predicted afterglows but permits a faint counterpart or none.
 
 The December afterglow lies along the major axis of a flattened galaxy ($b/a \approx 0.4$--$0.5$) at $z_{\rm phot}=0.70\pm0.07$. The probability of a chance alignment at this offset with a galaxy at least this bright is $0.9\%$. The galaxy could host GRB\,251214B or lens a more distant burst. The lens model can reproduce the delay and flux ratio, but the data do not determine a unique mass distribution.
 
-In our simulations, $\rateReplay\%$ of unrelated dimmed pairs met the reported waveform cuts. A retrospective ranking of pairs with two GBM triggers gives $\sigJoint\sigma$ with candidate-specific cuts and $\sigHeld\sigma$ for a single score trained on separate bursts. Both depend on the assumed waveform population, and neither calibrates the original search. We assign no additional significance to the X-ray and ultraviolet coincidences. GRB\,251115A and GRB\,251214B form a strong candidate pair for galaxy-scale lensing \citep{Levan2025, Ryczanowski2026}. The most discriminating observations would establish the source redshift, resolve multiple images of the same background host or test the predicted early optical counterpart in the MASTER frames.
+In our simulations, $\rateReplay\%$ of unrelated dimmed pairs met the reported light-curve cuts. Retrospective rankings of pairs with two GBM triggers give $\sigJoint\sigma$ with candidate-specific cuts and $\sigHeld\sigma$ for a single score trained on separate bursts. Both depend on the assumed population of light curves, and neither calibrates the original search. GRB\,251115A and GRB\,251214B form a strong candidate pair for galaxy-scale lensing \citep{Levan2025, Ryczanowski2026}. The most discriminating observations would establish the source redshift, resolve multiple images of the same background host or test the predicted early optical counterpart in the MASTER frames.
 
 \begin{acknowledgments}
 J.S.B. thanks Andrew Levan, Nial Tanvir, and Daniel Perley for helpful comments during the preparation of this manuscript.
@@ -438,11 +385,9 @@ J.S.B. is the CEO of the company Valency Systems Inc., on which this work is ori
 J.S.B. acknowledges partial support from the Schmidt Science Foundation.
 J.G. thanks J.~Xavier Prochaska for providing access to the Claude team through which the Claude model named in the acknowledgments was used.
 
-\todo{Add funding statements for Buccellato and Mathur (Wolk requires none), and any additional search acknowledgments.}
+\facilities{Fermi (GBM, LAT), Swift (BAT, XRT, UVOT), VLT (X-shooter, FORS2), SPHEREx, Blanco (DECam), PO:1.2m (ZTF), Gaia, WISE, NEOWISE, CTIO:2MASS, FLWO:2MASS}
 
-\facilities{Fermi (GBM, LAT), Swift (BAT, XRT, UVOT), VLT (X-shooter, FORS2), SPHEREx, CTIO:2MASS, FLWO:2MASS}
-
-\software{NumPy \citep{Harris2020}, Matplotlib \citep{Hunter2007}}
+\software{Astropy \citep{Astropy2013, Astropy2018, Astropy2022}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, Matplotlib \citep{Hunter2007}}
 
 \appendix
 
@@ -481,7 +426,7 @@ SPHEREx Image~1 & \cellA{Not examined} & \cellB{$+1.9\sigma$ and $+1.7\sigma$ at
 
 \subsection{Timing, Light-Curve, and Control-Sample Checks}
 
-We also measured the relative shift between the two GBM light curves separately for each pulse. We split the 10--300~keV data at 3.6~s after the November trigger and smoothed each profile with a Gaussian of width 32~ms. In the two trigger frames, the December features occur $\pulseOne$ and $\pulseTwo$~ms earlier than their November counterparts. The difference of $\pulseDifference$~ms is comparable to the timing uncertainty for the full light curve. These fits use the same photons as the waveform comparison.
+We also measured the relative shift between the two GBM light curves separately for each pulse. We split the 10--300~keV data at 3.6~s after the November trigger and smoothed each profile with a Gaussian of width 32~ms. In the two trigger frames, the December features occur $\pulseOne$ and $\pulseTwo$~ms earlier than their November counterparts. The difference of $\pulseDifference$~ms is comparable to the timing uncertainty for the full light curve. These fits use the same photons as the light-curve comparison.
 
 In the barycentric delay calibration, independent ephemeris calculations agree with the $-248.20$~s light-travel shift to better than 1~ms. To test the alignment precision without access to the original cross-correlation script, we generated Poisson realizations of GRB\,251115A at the observed counts of both bursts with a known lag and measured them with 32~ms smoothing. Only 13\% of simulated trials recover the lag within $\pm 4$~ms, and the central 68\% error interval spans $-24$ to $+22$~ms, supporting our adopted uncertainty of $\pm 0.02$~s.
 
@@ -490,6 +435,15 @@ We reconstructed the November light curve in Figure~\ref{fig:lightcurves}a by su
 For bin widths from 64~ms to 1~s, the independent BAT-to-GBM light-curve comparison yields $p = 0.09$--$0.22$; on unmasked BAT counts at 256~ms, the correlation is $r_{256} = 0.937$. The formal BAT-to-GBM stretch fit ($s = 0.9992 \pm 0.0015$) has a formal uncertainty less than one tenth of that in the GBM-only fits ($s = 1.014 \pm 0.026$ for n8 vs.\ n4; $s = 0.959 \pm 0.023$ for all NaI detectors). We calibrated the GBM fits with simulated pairs of identical bursts at the observed count levels.
 
 For undimmed bright GBM bursts, comparisons with GRB\,251115A in samples that may overlap give maximum correlations of $0.780$ among 282 bursts, $0.801$ among 273 bursts, and $0.80$ among 160 bursts, all below the pair's GBM-to-GBM correlation of $0.815$. Across all pairs in the 273-burst sample (37,128 pairs), 33 pairs pass the combined 256~ms, 64~ms, and hardness criteria (versus 9 of 39,621 in the primary sample), and 103 of the 104 pairs with $r_{256} \ge 0.966$ are smooth single-pulse bursts; only 1 of 5,460 multi-pulse pairs reaches $r_{256} \ge 0.937$.
+
+\subsection{Dimmed Controls in CTIME Data}
+\label{app:ctime}
+
+The reported multi-pulse rate ($\rateMulti\%$) rests on one passing realization per alignment. The 2,790 comparisons with GRB\,251115A reused 279 control bursts. We repeated the test using continuous time-binned (CTIME) data after verifying the five detector headers for the triggers in Appendix~\ref{app:prompt}. The extraction retained $\ctControls$ controls. We used both assignments of the two count levels for each of $\ctPairs$ distinct pairs and ten noise realizations. The membership of the 279 original controls is not archived.
+
+With the reported lag for the candidate, $\ctMatches$ of $\ctDraws$ comparisons passed the three cuts for trigger and onset alignment, respectively ($\rateReplay\%$). We optimized the lag of each control pair and omitted a preliminary screen on deviance. We resampled entire bursts with replacement, keeping all their noise realizations together and excluding any comparison of a burst with itself. The outer endpoints of the two 95\% bootstrap intervals were $\bootReplay\%$. The multi-pulse subset yielded two passing comparisons with trigger alignment and none with onset alignment. We cannot estimate its tail reliably.
+
+We also simulated pairs of identical bursts by drawing independent counts from each control profile. Only $\ctEfficiency\%$ passed, compared with 50\% for simulations based on GRB\,251115A alone. With the same grid of 25 lags for the candidate and controls, the trigger-aligned rate for unrelated pairs was $\ctGridRate\%$. The controls sample bright bursts over a narrow duration range. Applying one rate across the catalog assumes that these templates represent the full range of profiles, backgrounds and detector responses.
 
 \subsection{Secondary Spectral and Lag Checks}
 
@@ -506,6 +460,8 @@ The count depends on the aperture center and energy band. Within $25''$ in 0.3--
 
 Fitting the GRB\,251214B XRT count rate after 10~ks in the same $25''$ aperture with a power law (decay index $0.81 \pm 0.27$) gives $(4.7 \pm 0.9) \times 10^{-3}$~counts~s$^{-1}$ at $T_0 + 36.2$~ks. Dividing the vignetting-corrected Source~4 rate ($(4.6\text{--}5.7) \times 10^{-3}$~counts~s$^{-1}$) by this estimate gives a ratio of $1.0$ ($0.6$--$1.7$) at the afterglow center, $1.2$ ($0.8$--$2.0$) at the GCN position, and $0.8$--$1.4$ across $20''$--$30''$ apertures. We drew the total Poisson mean with a Jeffreys prior, subtracted the estimated background and propagated the afterglow and prompt uncertainties. Twice the smaller fraction of draws on either side of equality is $0.05$ and $0.11$ for the two centers. These fractions describe uncertainty in the comparison. Using count rates as flux proxies assumes similar X-ray spectra; the measured hardness ratios are consistent ($-0.20$ for Source~4 vs.\ $-0.04$ to $-0.14$ for GRB\,251214B).
 
+The two apertures share events. We also fit a joint Poisson model at the December position. We compared a November transient fixed to the prompt ratio times the December afterglow at equal age with a free November transient. We refit both models on 4,000 simulations from the constrained fit. The likelihood ratio gives $p=\xrtBare$ without a persistent source and $p=\xrtLens$ when both epochs include a common constant. With the constant allowed, setting the November transient to zero gives $p=\xrtSteady$. These tests condition on the estimated backgrounds and exposures. The later XRT data include the afterglow of GRB\,251214B, so testing for a steady underlying source requires modeling both contributions.
+
 \subsection{VLT Imaging, Lens Checks, and Dust Extinction}
 
 In the X-shooter acquisition frames, the empirical stellar PSF FWHM in $z'$ is $0.81''$, broader than the $0.56''$ seeing recorded in the FITS header. In the April~2026 FORS2 $I$-band frames, the fitted galaxy centroid shifts by $0.26''$ between the primary and independent astrometric solutions (Figure~\ref{fig:astrometry}). For the northern LS~DR10 $g$-band offset ($0.48''$ away from the red centroid), calibrating against 400 model galaxies injected onto blank sky reduces the significance from an earlier formal-error estimate of $5.0\sigma$ to $3.2\sigma$.
@@ -514,7 +470,7 @@ Three additional consistency checks from \citet{Buccellato2026} are affected by 
 
 \subsection{FORS2 and X-shooter Spectroscopic Limits}
 
-In the 2,760~s VLT/FORS2 spectrum, our template search for Ca~\textsc{ii}~H and K, the G-band, H$\beta$, and Mg~$b$ across $0.55 < z < 0.90$ peaks at a signal-to-noise ratio of $2.86$ at $z = 0.734$, which is consistent with noise after accounting for redshift trials.
+The FORS2 slit ($1.0''$ wide at $\mathrm{PA} = -50^\circ$, from the image header) passed $0.37''$ from the galaxy center and through the candidate Image~1 position, but about $1''$ from the afterglow position (Figure~\ref{fig:vlt}). In the 2,760~s VLT/FORS2 spectrum, our template search for Ca~\textsc{ii}~H and K, the G-band, H$\beta$, and Mg~$b$ across $0.55 < z < 0.90$ peaks at a signal-to-noise ratio of $2.86$ at $z = 0.734$, which is consistent with noise after accounting for redshift trials.
 
 In the reduced public one-dimensional VLT/X-shooter spectrum ($15.7$~hr after GRB\,251214B), we searched for the Mg~\textsc{ii} $\lambda\lambda 2796, 2803$ doublet across roughly 6,700 trial redshifts outside strong telluric bands. The strongest candidate, at $z = 2.186$, gives rest-frame equivalent widths of $2.1 \pm 0.5$ and $1.5 \pm 0.5$~\AA, sits at the edge of a telluric water band, and lacks accompanying Fe~\textsc{ii}~$\lambda 2344$, Al~\textsc{ii}~$\lambda 1670$, or C~\textsc{iv}~$\lambda 1549$ absorption; noise readily produces comparable fluctuations over 6,700 trials.
 
@@ -522,7 +478,7 @@ Comparing the X-shooter acquisition photometry of the blend \citep{GCN43131} wit
 
 \subsection{SPHEREx Forced Photometry and Lensing Predictions}
 
-At the $6.2''$ pixel scale of SPHEREx, the galaxy and both candidate images fall within one pixel. For each post-burst epoch after GRB\,251115A, we fit the empirical PSF at the UVOT position of GCN~43105 with a constant background and subtracted the weighted mean of the pre-burst frames ($16$--$50$~hr before $T_0$) from the same detector to remove the galaxy. To predict the lensed Image~1 flux, we subtracted the galaxy from the 15.7~hr X-shooter spectrum of GRB\,251214B (interpolating the galaxy continuum between LS~DR10 $z$ and the Wide-field Infrared Survey Explorer, WISE, W1 band as a power law), leaving an afterglow flux of $\approx 5~\mu$Jy in $z$ and $21~\mu$Jy at $1.58~\mu$m. Scaling by $\mu_1/\mu_2 = 2.64$, temporal decay indices of $0.85$--$1.75$ \citep{GCN43097, GCN43124, GCN43134}, and spectral indices of $0.7$--$1.2$ above $1.58~\mu$m gives the predicted ranges listed in Table~\ref{tab:spherex}.
+At the $6.2''$ pixel scale of SPHEREx, the galaxy and both candidate images fall within one pixel. We calibrated the photometry against three Two Micron All Sky Survey (2MASS) field stars, which agree to $\approx 10\%$ in flux \citep{Skrutskie2006}. For each post-burst epoch after GRB\,251115A, we fit the empirical PSF at the UVOT position of GCN~43105 with a constant background and subtracted the weighted mean of the pre-burst frames ($16$--$50$~hr before $T_0$) from the same detector to remove the galaxy. To predict the lensed Image~1 flux, we subtracted the galaxy from the 15.7~hr X-shooter spectrum of GRB\,251214B (interpolating the galaxy continuum between LS~DR10 $z$ and the Wide-field Infrared Survey Explorer, WISE, W1 band as a power law), leaving an afterglow flux of $\approx 5~\mu$Jy in $z$ and $21~\mu$Jy at $1.58~\mu$m. Scaling by $\mu_1/\mu_2 = 2.64$, temporal decay indices of $0.85$--$1.75$ \citep{GCN43097, GCN43124, GCN43134}, and spectral indices of $0.7$--$1.2$ above $1.58~\mu$m gives the predicted ranges (Table~\ref{tab:spherex}).
 
 \begin{table*}[t]
 \centering
@@ -542,14 +498,9 @@ D4 & 106.25 & 3.56 & $-21 \pm 46$ & $-0.5$ & 2--36 \\
 \end{tabular}
 \end{table*}
 
-\section{Significance Sensitivity and Observing Windows}
-\label{app:significance}
-
-Table~\ref{tab:significance} lists the two-sided Gaussian significance obtained by multiplying subsets of the chance-coincidence factors discussed in Section~\ref{sec:disc-chance}. Table~\ref{tab:visibility} lists the ground- and space-based visibility windows for follow-up observations of the field (Section~\ref{sec:disc-next}). For ground sites, windows require at least 1~hr per night with the Sun below $-18^\circ$ and the target at an airmass below 2; space windows follow the reduced-gyro solar elongation limit of HST ($>62.5^\circ$) and the JWST field of regard ($85^\circ$--$135^\circ$).
-
 \begin{table*}[t]
 \centering
-\caption{Formal two-sided Gaussian equivalents of historical factor products. These products lack a global calibration. ``Global'' is the blind-search trials factor ($\pGlobal$), ``XRT'' is the summed area of the six XRT error circles divided by the LAT error-circle area, ``wave'' is the empirical waveform and hardness rank, ``delay'' is the short-delay factor, and ``UVOT'' is the blank-sky probability of candidate Image~1.}
+\caption{Formal two-sided Gaussian equivalents of historical factor products. These products lack a global calibration. ``Global'' is the blind-search trials factor ($\pGlobal$), ``XRT'' is the summed area of the six XRT error circles divided by the LAT error-circle area, ``wave'' is the empirical light-curve and hardness rank, ``delay'' is the short-delay factor, and ``UVOT'' is the blank-sky probability of candidate Image~1.}
 \label{tab:significance}
 \input{tables/significance.tex}
 \end{table*}
@@ -569,6 +520,82 @@ JWST & Solar elongation $85^\circ$--$135^\circ$ & 2027 May 16 to Jul 6; 2027 Oct
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\section{Chance-Coincidence Calculations and Observing Windows}
+\label{app:significance}
+
+Table~\ref{tab:significance} lists the two-sided Gaussian significance obtained by multiplying subsets of the chance-coincidence factors discussed in Section~\ref{sec:disc-chance}. Table~\ref{tab:visibility} lists the ground- and space-based visibility windows for follow-up observations of the field (Section~\ref{sec:disc-next}). For ground sites, windows require at least 1~hr per night with the Sun below $-18^\circ$ and the target at an airmass below 2; space windows follow the reduced-gyro solar elongation limit of HST ($>62.5^\circ$) and the JWST field of regard ($85^\circ$--$135^\circ$).
+
+We combined the Fermi-GBM burst catalog \citep{vonKienlin2020} and the Swift GRB table through 2025. We excluded bursts with measured $T_{90} \le 2$~s and retained bursts of unknown duration ($\nLongBursts$ bursts in total). For delays of 1~d to 1~yr, $\nOverlapPairs$ pairs have overlapping nominal 99\% localization regions with the GBM systematic error of \citet{Connaughton2015}. Applying the historical rates for the 279 dimmed controls in Section~\ref{sec:prompt-null} to those pairs gives $\lamOverlap$ expected matches, or $\lamOverlapMulti$ if we apply the multi-pulse rate to every pair.
+
+\begin{table*}[t]
+\centering
+\caption{Historical sensitivity estimates for the expected number $\lambda$ of unrelated long-GRB pairs, separated by 1~d to 1~yr, whose prompt light curves match as closely as those of GRB\,251115A and GRB\,251214B, for a search defined by delay and sky position (Section~\ref{sec:disc-chance}). $N_{\rm pair}$ counts the pairs from the Fermi-GBM burst catalog and the Swift GRB table before 2026 that pass the positional criterion. The long sample includes unknown durations. The $6$--$25$~s cut differs from the control selection. GBM-only localizations add a systematic uncertainty of $1.8^\circ$ \citep{Goldstein2020}, $3.7^\circ$ \citep{Connaughton2015}, or $6^\circ$ with the radius tripled \citep{Hurley2013} in quadrature to the catalog statistical radius, scaled to 99\% containment. $\lambda_{\rm all}$ uses the dimmed-GBM false-match rates of $\rateTrig\%$ and $\rateOnset\%$ per pair, and $\lambda_{\rm multi}$ the multi-pulse rate of $\rateMulti\%$ applied to the same set of pairs. Significances $\sigma$ are two-sided, from $p = 1 - e^{-\lambda}$, and span the onset-aligned to the multi-pulse rate; the last column multiplies $p$ by the XRT factor ($\pXrt$). In the two lower blocks, which use the $3.7^\circ$ systematic, parentheses give the expected number of chance positional overlaps. The last block ranks pairs by the product of the delay density for singular-isothermal-sphere galaxy lenses \citep{Choi2007} at $z_s = 2$ and the inverse chance-overlap probability; $a$ is the count slope of the magnification bias toward detection of the fainter image ($a = 0$ for none, $1.5$ for Euclidean counts).}
+\label{tab:windowed}
+\input{tables/windowed_trials.tex}
+\end{table*}
+
+Among $\nPrecisePairs$ pairs whose 99\% radii sum to at most $\sumRadii^\circ$, only GRB\,251115A and GRB\,251214B overlap. For independent isotropic positions we expect $\nPreciseChance$ overlaps. With a constant light-curve rate and a Poisson approximation, the chance of at least one joint match is $\pFlat$ ($\sigFlat\sigma$). Substituting the multi-pulse rate for every pair gives $\pFlatMulti$ ($\sigFlatMulti\sigma$). We did not classify the catalog by pulse count.
+
+We also ranked overlapping pairs by the lens delay density divided by the chance of overlap. We modeled singular isothermal spheres using the early-type velocity distribution of \citet{Choi2007}, weighted lens redshifts by optical depth and varied the source redshift from 1.2 to 4. We drew source positions uniformly in area within the Einstein radius or weighted them by the magnification of the fainter image. The median delays span $\delayMedians$~d.
+
+We used catalog trigger times for all pairs. For a sum of radii $R$, the chance of overlap is $(1-\cos R)/2$. Summing this probability over pairs whose score reaches the observed score gives the expected number of chance overlaps. The ranking reduces this expectation by a factor of $\delayGain$ relative to the fixed precision cut. The corresponding joint probability is $\pGamma$ ($\sigGamma\sigma$), or $\pGammaMulti$ ($\sigGammaMulti\sigma$) if we substitute the multi-pulse rate throughout.
+
+Table~\ref{tab:windowed} summarizes these calculations with the historical light-curve rates. The XRT team listed Source~4 before GRB\,251214B occurred \citep{GCN42733}. This chronology makes the positional agreement informative. The catalog ranking, however, uses overlap of nominal 99\% regions, whereas the historical factor $\pXrt$ divides the summed area of six XRT circles by the area of the LAT 90\% circle. One of the six lies outside that circle. Clipping the disks gives $\xrtDisk$ for a uniform position in the LAT circle and $\xrtCentral$ if we restrict the position to offsets no larger than observed. In the available November tile, a $25''$ aperture contained at least five photons over a fraction $\xrtMap$ of the LAT circle with at least 90\% of the exposure at the December position. These tests use different conditioning. The appropriate conditional probability depends on the accepted sky area, follow-up coverage and local source density \citep{Evans2023}.
+
+Multiplication by the historical XRT factor gives formal equivalents of $\sigFlatXrt\sigma$ and $\sigGammaXrt\sigma$ for the flat and ranked examples, respectively. Both ranges include the multi-pulse substitution. We assign neither product a global interpretation. The UVOT blank-sky probabilities ($\pUvot$ and $\pUvotBlind$) need validation at comparable galaxy positions. We therefore exclude XRT and UVOT from the gamma-ray significance estimates below.
+
+The original five-factor product gives $\sigFive\sigma$ ($p=\pFive$). It combines the reported probability for the maximum search score ($\pGlobal$), the XRT area ratio ($\pXrt$), the light-curve and hardness rank ($\pWave$), the delay factor ($\pDelay$) and the clipped UVOT probability ($\pUvot$). For two independent uniform times over an interval $T$, the probability of a separation at most $t$ is $1-(1-t/T)^2$. The original calculation used $T=6{,}723$~d. Omitting this factor gives $\sigNoDelay\sigma$. Changing the light-curve rate reduces the three-factor result from $\sigBaseXrt\sigma$ to $\sigNullXrt\sigma$.
+
+Even for independent tests, a product of tail probabilities for thresholds chosen from the data needs its own null distribution. We also lack the inputs to the original ranking. Multiplying the reported probability for the maximum by the XRT term alone gives $\sigTrialsXrt\sigma$. Earlier estimates using Fisher's method span $\sigFisher\sigma$ ($\sigFisherDelay\sigma$ with delay, \citealt{Mathur2026}), and adjustments for tiling and delay give $\sigAdjusted\sigma$. None reproduces the full selection under the null.
+
+Some Swift positions come from X-ray afterglows, and some pairs lack two GBM triggers. We therefore repeated the calculation for pairs with two GBM triggers, retaining external localizations. A grazing overlap and a central coincidence have equal weight under the overlap cut. To use the measured angular separation $d$, we approximated each localization by a circular Gaussian. For summed variance per coordinate $v$ and lens delay density $f$, we used the score
+\[
+  S = f(\Delta t)\exp[-d^2/(2v)]/v .
+\]
+We used the catalog radii as in Table~\ref{tab:windowed} and assigned a nominal 90\% radius of $2''$ to zero entries. At fixed delay and radii, the positions that reach the observed score form a circular cap. We took the largest such cap over the nine delay models for each pair, counting the union once.
+
+We summed the cap fractions of the sky over eligible pairs and multiplied by the measured rate of light-curve matches. This gives an expected count and an upper bound on the chance of one or more matches for independent isotropic positions and a common light-curve rate independent of position. With the same lag grid for the candidate and controls, the bound corresponds to $\sigJoint\sigma$. Using correlation alone at the lag of minimum two-band deviance gives $\sigCorr\sigma$. Both calculations use thresholds set by this pair.
+
+For a single ranking statistic, we multiplied $S$ by the ratio of the frequencies of simulated copies of one burst and unrelated pairs in bins of correlation and two-band deviance. We fixed the ratio of net counts to that of the candidate and minimized the deviance over the same grid of lags. We divided the correlation at $0$, $0.2$, $0.4$, $0.6$, $0.7$, $0.8$ and $0.9$, and the deviance at $123$, $184.5$ and $246$. We added half a count per bin to each training histogram before normalizing it. We estimated the ratio on one half of the control bursts and measured the frequencies of unrelated pairs on the other half. For each bin, we integrated the cap area that reaches the observed joint score and weighted it by the frequency of unrelated pairs in that bin. A better light-curve match can thus compensate for a poorer positional match.
+
+We exchanged the two halves in each of five random splits. The resulting bounds give $\sigHeld\sigma$ across splits. Pooling the two sparsely populated bins above $r=0.8$ at each deviance gives $\sigPool\sigma$. This sensitivity limits the precision with which the controls can establish the rarity of the candidate.
+
+\section{Time-Delay Distance for a Singular Isothermal Sphere}
+\label{app:cosmography}
+
+A singular isothermal sphere (SIS) illustrates how the prompt amplitudes and later imaging enter this measurement. Let $R=|\mu_1/\mu_2|$ be the prompt flux ratio, assuming negligible differential microlensing. Let $\Delta\theta$ be the angular separation in radians of the two images of the burst site. Resolved host structure could help locate these sites through a lens model. The separation of the host centroids need not equal $\Delta\theta$.
+
+For a source offset $\beta$ inside the Einstein radius $\theta_{\rm E}$, the two images lie at $\beta\pm\theta_{\rm E}$ along the source axis. Their absolute magnifications are $\theta_{\rm E}/\beta\pm1$. Thus $\Delta\theta=2\theta_{\rm E}$ and $\beta/\theta_{\rm E}=(R-1)/(R+1)$. The potential difference $|\Delta\phi|=2\theta_{\rm E}\beta$ gives
+\[
+ D_{\Delta t}^{\rm SIS} =
+ \frac{2c\,\Delta t}{(\Delta\theta)^2}\frac{R+1}{R-1}.
+\]
+For $\Delta t=29.2348$~d and $R=2.64\pm0.23$, this gives $D_{\Delta t}^{\rm SIS}\simeq \sisDistance\,{\rm Gpc}\,(1''/\Delta\theta)^2$. The $1''$ scale is illustrative. The November UV excess remains a tentative identification of Image~1.
+
+For independent measurement errors and a fixed SIS model, first-order propagation gives
+\[
+\begin{aligned}
+\left(\frac{\sigma_D}{D_{\Delta t}}\right)^2 &\simeq
+\left(\frac{\sigma_t}{\Delta t}\right)^2
++ \left(\frac{2\sigma_R}{R^2-1}\right)^2 \\
+&\quad + \left(\frac{2\sigma_\theta}{\Delta\theta}\right)^2 ,
+\end{aligned}
+\]
+where the uncertainties refer to distance, delay, flux ratio and separation, respectively. The flux ratio alone contributes $\sisRatioError\%$. For example, a 1\% uncertainty in $\Delta\theta$ contributes 2\% to the distance uncertainty. The 20~ms timing uncertainty contributes only $8\times10^{-9}$ in fractional terms.
+
+The mass-sheet degeneracy persists even with perfect relative astrometry and photometry \citep{Falco1985, Birrer2024}. For a single source redshift, consider the transformation of the dimensionless surface mass density $\kappa$ and angular source position $\boldsymbol{\beta}$
+\[
+ \kappa_\lambda(\boldsymbol{\theta}) =
+ \lambda\kappa(\boldsymbol{\theta})+1-\lambda,\qquad
+ \boldsymbol{\beta}_\lambda=\lambda\boldsymbol{\beta}.
+\]
+This transformation preserves the image positions and flux ratio. Here $\boldsymbol{\theta}$ is the angular position on the sky and $\lambda>0$ is the mass-sheet parameter. Each magnification scales as $\lambda^{-2}$ and the Fermat potential difference scales as $\lambda$. The same measured delay then implies
+\[
+ D_{\Delta t,\lambda}=D_{\Delta t}/\lambda,\qquad
+ H_{0,\lambda}=\lambda H_0 .
+\]
+Resolved arcs could constrain the lens geometry. Assessing whether a 10\% measurement of $H_0$ is feasible would also require both redshifts, stellar kinematics of the lens and an estimate of the convergence from matter along the line of sight.
 
 \section{Code, Reproducibility, and Provenance}
 \label{app:provenance}

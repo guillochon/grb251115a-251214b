@@ -1,0 +1,11 @@
+XSHOOTER_ZPRIME: 3 frames, total 60 s
+  XSHOO.2025-12-15T00:48:45.900 2025-12-15T00:48:45.900 z_prime 20.0 s airmass 1.726: 3 Gaia stars, rms 13 mas, 0.1758"/px, PSF FWHM 0.80" (3 stars)
+  XSHOO.2025-12-15T00:49:25.760 2025-12-15T00:49:25.760 z_prime 20.0 s airmass 1.732: 3 Gaia stars, rms 13 mas, 0.1757"/px, PSF FWHM 0.82" (3 stars)
+  XSHOO.2025-12-15T00:50:01.550 2025-12-15T00:50:01.550 z_prime 20.0 s airmass 1.738: 3 Gaia stars, rms 23 mas, 0.1758"/px, PSF FWHM 0.80" (3 stars)
+  median PSF FWHM 0.80"; stack sky noise 0.244 counts/s per 0.1" cell
+FORS2_I: 2 frames, total 120 s
+  FORS2.2026-04-23T08:37:56.039 2026-04-23T08:37:56.038 I_BESS 60.0 s airmass 1.942: 51 Gaia stars, rms 49 mas, 0.2521"/px, PSF FWHM 0.91" (44 stars)
+  FORS2.2026-04-23T08:40:10.234 2026-04-23T08:40:10.232 I_BESS 60.0 s airmass 1.914: 51 Gaia stars, rms 50 mas, 0.2521"/px, PSF FWHM 0.94" (44 stars)
+  median PSF FWHM 0.92"; stack sky noise 0.184 counts/s per 0.1" cell
+FORS2 spectrum ADP.2026-05-06T09:59:03.073: GRB251214B_U1_1, 2760 s from 3 exposures, slit 1.01" at PA -50.0 deg centered on RA 330.2107, Dec -9.162692, R = 680
+binned spectra: 868 rows (flux in 1e-17 erg s^-1 cm^-2 A^-1); bins {'UVB': 20.0, 'VIS': 20.0, 'NIR': 50.0, 'FORS2': 14.0} A

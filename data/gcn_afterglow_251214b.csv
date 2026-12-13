@@ -1,0 +1,22 @@
+gcn,facility,band,system,t_mid_s,t_note,mag,mag_err,upper_limit,note
+43105,Swift/UVOT,white,UVOT,139,T_start-T_stop 64-214 s,17.21,0.03,0,UVOT system (Breeveld et al. 2011); not corrected for Galactic extinction
+43105,Swift/UVOT,u,UVOT,402,T_start-T_stop 277-527 s,17.76,0.08,0,UVOT system
+43105,Swift/UVOT,b,UVOT,628,T_start-T_stop 532-724 s,18.08,0.17,0,UVOT system
+43105,Swift/UVOT,v,UVOT,703,T_start-T_stop 606-800 s,17.09,0.17,0,UVOT system
+43105,Swift/UVOT,uvw1,UVOT,1064,T_start-T_stop 655-1472 s,18.9,,1,UVOT system; 3 sigma limit
+43105,Swift/UVOT,uvm2,UVOT,1039,T_start-T_stop 630-1447 s,20.3,,1,UVOT system; 3 sigma limit
+43105,Swift/UVOT,uvw2,UVOT,2898,T_start-T_stop 582-5213 s,19.6,,1,UVOT system; 3 sigma limit
+43123,LCO 1 m/Sinistro,r,AB,5110,start 10:26:57 UT + half of 60 s,19.18,0.10,0,SDSS r' calibrated to Pan-STARRS1 DR2
+43097,Xinglong 2.16 m/BFOSC,r,AB,5508,mid-time 1.53 h,19.40,0.03,0,calibrated to Pan-STARRS1 DR2
+43095,MASTER-Tunka,clear,unfiltered,6419,10:49:16 UT,19.5,,0,unfiltered; no error quoted; treated as AB without a colour term
+43097,Xinglong 2.16 m/BFOSC,g,AB,6768,mid-time 1.88 h,20.63,0.09,0,calibrated to Pan-STARRS1 DR2
+43134,Mephisto 1.6 m,v,AB,9277,start 11:31:54 UT + 300 s (2 x 300 s),22.47,,1,Mephisto v; 3 sigma limit
+43134,Mephisto 1.6 m,r,AB,9279,start 11:31:56 UT + 300 s (2 x 300 s),20.64,0.08,0,calibration precision about 5 per cent
+43134,Mephisto 1.6 m,z,AB,9129,start 11:31:56 UT + 150 s (300 s),18.60,0.14,0,calibration precision about 5 per cent
+43134,Mephisto 1.6 m,u,AB,10310,start 11:49:07 UT + 300 s (2 x 300 s),22.68,,1,Mephisto u; 3 sigma limit
+43134,Mephisto 1.6 m,g,AB,10312,start 11:49:09 UT + 300 s (2 x 300 s),21.08,0.12,0,calibration precision about 5 per cent
+43134,Mephisto 1.6 m,i,AB,10162,start 11:49:09 UT + 150 s (300 s),19.50,0.07,0,calibration precision about 5 per cent
+43124,AbAO AS-32 0.7 m,R,Vega,23609,mid-time 0.27325 d,20.6,0.2,0,USNO-B1 R2 calibration; treated as Cousins R (Vega)
+43131,VLT/X-shooter acquisition,g,AB,56677,start 00:46:54 UT 15 Dec (15.74 h),23.15,0.06,0,afterglow plus galaxy; SDSS calibration
+43131,VLT/X-shooter acquisition,r,AB,56677,start 00:46:54 UT 15 Dec (15.74 h),22.19,0.04,0,afterglow plus galaxy; SDSS calibration
+43131,VLT/X-shooter acquisition,z,AB,56677,start 00:46:54 UT 15 Dec (15.74 h),20.76,0.05,0,afterglow plus galaxy; SDSS calibration
