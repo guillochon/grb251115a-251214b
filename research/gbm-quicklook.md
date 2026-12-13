@@ -17,4 +17,4 @@ The [linked GIF](https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2025/
 
 ## Reproduction
 
-Run `uv run python analysis/gbm_quicklook.py /path/to/bn251115139` using the [November trigger files](https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2025/bn251115139/current/) and the CTIME cache described in [review 2](review2.md). The [diagnostic record](../analysis/output/gbm_quicklook.json) contains the input filenames and hashes. The [per-bin table](../analysis/output/gbm_quicklook.csv) lists the raw counts, two time coordinates and the background-subtracted curves.
+Run `uv run python analysis/gbm_quicklook.py /path/to/bn251115139` using the [November trigger files](https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2025/bn251115139/current/) and the CTIME cache that `analysis/fetch_ctime.py` assembles from HEASARC in `.ctime-replay/`. The [diagnostic record](../analysis/output/gbm_quicklook.json) contains the input filenames and hashes. The [per-bin table](../analysis/output/gbm_quicklook.csv) lists the raw counts, two time coordinates and the background-subtracted curves.
