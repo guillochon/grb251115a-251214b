@@ -214,6 +214,14 @@ def build() -> list[tuple[str, str, str]]:
     # -- factor products of the finding and its follow-ups
     src = "analysis/significance.py: "
     add("pGlobal", general(S.P_GLOBAL), src + "P_GLOBAL")
+    # -- reproduction of the original sky-only ranking (analysis/original_sky_selection.py)
+    src = "analysis/output/original_sky_selection_top15.csv, Masked_ExactSwiftLAT_ArcminErr: "
+    top = rows("original_sky_selection_top15.csv")
+    add("logBTop", f"{float(top[0]['logB']):.2f}", src + "logB of rank 1")
+    add("logBSecond", f"{float(top[1]['logB']):.2f}", src + "logB of rank 2")
+    sky = pick(rows("original_sky_selection_summary.csv"), label="Masked_ExactSwiftLAT_ArcminErr")[0]
+    add("pSkyReplay", f"{float(sky['p_max_logB']):.3f}",
+        "analysis/output/original_sky_selection_summary.csv, Masked_ExactSwiftLAT_ArcminErr: p_max_logB")
     add("pXrt", sci(S.P_XRT), src + "P_XRT")
     add("pWave", sci(S.P_WAVE_PARENT), src + "P_WAVE_PARENT")
     add("pDelay", sci(S.P_DT), src + "P_DT")
