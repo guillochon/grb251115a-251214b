@@ -80,7 +80,7 @@ VDF = (161.0, 2.32, 2.67)           # sigma_* (km/s), alpha, beta: Choi, Park & 
 Z_SOURCES = (1.2, 2.0, 4.0)         # source redshifts spanned by the lens model (Section 4.5)
 BIAS_SLOPES = (0.0, 1.0, 1.5)       # integral count slope a for the fainter-image magnification bias
 
-# Quoted scenarios only. The archived target IDs differ from the catalog (research/review1.md).
+# Quoted scenarios only. The archived target IDs differ from the catalog.
 RATES = {
     "dimmed GBM, trigger-aligned": 6.2e-4,
     "dimmed GBM, onset-aligned": 8.4e-4,

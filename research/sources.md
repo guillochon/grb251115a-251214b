@@ -28,9 +28,9 @@ copies of the skydex record (commit `ba64512`, 2026-12-12).
 | SPHEREx Image 1 test (this work) | analysis/spherex_image1.py → analysis/output/spherex_image1.txt; SPHEREx DR1 level-2 cutouts from IRSA; excess 141 ± 75 µJy (1.55 µm) and 397 ± 231 µJy (4.33 µm) at 3.57 h; −18 ± 29 and 5 ± 31 µJy at 13.4 h; predictions 128–876, 267–3095, 18–22, 72–224 µJy; χ² 11.0 (faint lensing), 11.2 (none), 33.3 (middle); 2MASS stars agree to ~10 per cent; mission facts from Bock2026 abstract; acknowledgment texts from IRSA Missions/spherex.html and Missions/2mass.html |
 | Figures | all plotted values | `paper/figures/make_*.py` docstrings name their inputs |
 
-## Referee revision
+## Revised analysis
 
-The [replay report](review2.md) maps the revised claims to the inputs, tests and assumptions. The 279-burst estimates above remain historical.
+The table maps the revised claims to their inputs and tests. The 279-burst estimates above remain historical.
 
 | Revised text | Source |
 |---|---|
