@@ -1,0 +1,44 @@
+{
+  "trigger": {
+    "anchor_hits": 0,
+    "anchor_draws": 2810,
+    "historical_three_seeds": [
+      3,
+      23,
+      17
+    ],
+    "hits_by_seed": [
+      30,
+      37,
+      33,
+      43,
+      33,
+      34,
+      24,
+      39,
+      21,
+      29
+    ]
+  },
+  "active": {
+    "anchor_hits": 0,
+    "anchor_draws": 2810,
+    "historical_three_seeds": [
+      8,
+      12,
+      23
+    ],
+    "hits_by_seed": [
+      15,
+      27,
+      64,
+      31,
+      45,
+      35,
+      28,
+      22,
+      11,
+      54
+    ]
+  }
+}

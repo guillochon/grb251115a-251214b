@@ -1,0 +1,92 @@
+# Settings for this paper. Every script in util/ reads this file, so a new paper
+# changes it here and nowhere else. `python util/new_paper.py` fills it in for you.
+
+[paper]
+# Short machine name: names the arXiv zip (<slug>-arxiv.zip) and the public snapshot.
+slug = "grb251115a-251214b"
+title = "GRB 251115A and GRB 251214B: A Candidate Pair of Gravitationally Lensed Gamma-Ray Bursts 29.2 Days Apart"
+# Running head, for the classes that print one (mnras, aa, amsart). Empty means the title.
+short_title = "A candidate lensed GRB pair"
+# The journal class. One of the folders in templates/journals/. The journal skill
+# (.claude/skills/journal/SKILL.md) names the same journal and says how to write for it.
+journal = "aastex"
+keywords = ["Gamma-ray bursts", "Strong gravitational lensing", "Gravitational lensing", "Transient sources"]
+# arXiv rejects abstracts over 1920 characters, counted with TeX commands included.
+abstract_limit = 1920
+# Bibliography files in paper/, without extension in \bibliography but with it here.
+bibs = ["references.bib"]
+# Which layout arXiv receives: "preprint" (the published look) or "submit".
+arxiv_mode = "preprint"
+
+# One [[authors]] table per author, in author order.
+[[authors]]
+name = "Cameron Buccellato"
+email = ""
+affiliation = "Independent Researcher"
+orcid = ""
+corresponding = true
+
+[[authors]]
+name = "James Guillochon"
+email = "guillochon@gmail.com"
+affiliation = "Independent Researcher"
+orcid = "0000-0002-9809-8215"
+corresponding = false
+
+[[authors]]
+name = "Joshua S. Bloom"
+email = ""
+affiliation = "University of California, Berkeley"
+orcid = "0000-0002-7777-216X"
+corresponding = false
+
+[[authors]]
+name = "Joshua Wolk"
+email = "joshgwolk@gmail.com"
+affiliation = "Independent Researcher"
+orcid = "0009-0005-6168-0577"
+corresponding = false
+
+[[authors]]
+name = "Varun Mathur"
+email = "varun@hyper.space"
+affiliation = "Independent Researcher"
+orcid = ""
+corresponding = false
+
+[style]
+# Words that util/check_style.py rejects in prose. Add your own pet hates.
+banned = ["honestly", "honest", "trap", "traps", "delve", "delves", "tapestry", "crucially", "notably", "seamlessly", "groundbreaking", "game-changing"]
+# Warn when em-dashes exceed this many per 1000 words of prose.
+max_em_dashes_per_1000 = 2.0
+
+[public]
+# util/push_public.py copies these paths into a public GitHub repo. Leave repo empty
+# while the paper is private. Globs are allowed. research/review*.md and research/*/
+# (downloaded papers) are never copied.
+repo = "guillochon/grb251115a-251214b"
+description = "Paper source, analysis scripts and data for GRB 251115A and GRB 251214B as a candidate lensed pair"
+include = [
+    "paper/*.tex",
+    "paper/latexmkrc",
+    "paper/*.bib",
+    "paper/figures/*.py",
+    "paper/figures/*.pdf",
+    "paper/README.md",
+    "research/*.md",
+    "util/check_abstract.py",
+    "util/check_citations.py",
+    "util/paperconf.py",
+    "paper.toml",
+    "pyproject.toml",
+    "uv.lock",
+    "paper/tables/*.tex",
+    "analysis/*.py",
+    "analysis/output/*",
+    "analysis/output/ctime/*",
+    "analysis/skydex/**/*",
+    "data/*.csv",
+    "data/raw/eso-xshooter-*/*",
+    "data/raw/heasarc-grb-catalogs/*",
+    "data/raw/swift-xrt-*/*",
+]

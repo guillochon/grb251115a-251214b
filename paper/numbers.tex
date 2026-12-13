@@ -1,0 +1,69 @@
+%% Written by analysis/number_macros.py from the files in analysis/. Do not edit by hand:
+%% change the analysis, rerun it, then `uv run python analysis/number_macros.py`.
+%% One macro per finding; the comment names the file and the selection it comes from.
+%% None of these may appear in the title or the abstract (.cursor/rules/abstract.mdc).
+\newcommand{\sisDistance}{\ensuremath{4.6}} % analysis/output/verify_lensing_stats.txt, SSB delay and face-on flux ratio, SIS distance at 1 arcsec (Gpc)
+\newcommand{\sisRatioError}{\ensuremath{8}} % analysis/output/verify_lensing_stats.txt, SSB delay and face-on flux ratio, fractional error (%)
+\newcommand{\sigGamma}{\ensuremath{4.0\text{--}4.2}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: sigma, trigger- and onset-aligned nulls
+\newcommand{\pGamma}{\ensuremath{(2.8\text{--}5.6) \times 10^{-5}}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: p, trigger- and onset-aligned nulls
+\newcommand{\sigGammaMulti}{\ensuremath{4.7\text{--}4.8}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: sigma, multi-pulse null
+\newcommand{\pGammaMulti}{\ensuremath{(1.8\text{--}2.7) \times 10^{-6}}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: p, multi-pulse null
+\newcommand{\sigGammaXrt}{\ensuremath{5.7\text{--}6.2}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: sigma_xrt, all three nulls
+\newcommand{\delayGain}{\ensuremath{2.4\text{--}3.5}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: 1 / delay_factor
+\newcommand{\delayMedians}{\ensuremath{6\text{--}81}} % analysis/output/windowed_delay.csv, long bursts, all lens-delay models: median_delay_d
+\newcommand{\nLongBursts}{\ensuremath{4{,}664}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: n_bursts
+\newcommand{\nOverlapPairs}{\ensuremath{83{,}249}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: n_overlap
+\newcommand{\lamOverlap}{\ensuremath{52\text{--}70}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: lambda_overlap, trigger- and onset-aligned nulls
+\newcommand{\lamOverlapMulti}{\ensuremath{3.3}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: lambda_overlap, multi-pulse null
+\newcommand{\nPrecisePairs}{\ensuremath{166{,}616}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: n_tight_window
+\newcommand{\nPreciseChance}{\ensuremath{0.16}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: e_tight
+\newcommand{\sumRadii}{\ensuremath{0.51}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: r_obs_deg
+\newcommand{\pFlat}{\ensuremath{(1.0\text{--}1.3) \times 10^{-4}}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: p_tight, trigger- and onset-aligned
+\newcommand{\sigFlat}{\ensuremath{3.8\text{--}3.9}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: sigma_tight, trigger- and onset-aligned
+\newcommand{\pFlatMulti}{\ensuremath{6.4 \times 10^{-6}}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: p_tight, multi-pulse null
+\newcommand{\sigFlatMulti}{\ensuremath{4.5}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: sigma_tight, multi-pulse
+\newcommand{\sigFlatXrt}{\ensuremath{5.5\text{--}6.0}} % analysis/output/windowed_trials.csv, long bursts, 3.7 deg GBM systematic: sigma_tight_xrt, all three nulls
+\newcommand{\rateTrig}{\ensuremath{0.062}} % analysis/output/windowed_trials.csv: rate_per_pair, dimmed GBM, trigger-aligned
+\newcommand{\rateOnset}{\ensuremath{0.084}} % analysis/output/windowed_trials.csv: rate_per_pair, dimmed GBM, onset-aligned
+\newcommand{\rateMulti}{\ensuremath{0.004}} % analysis/output/windowed_trials.csv: rate_per_pair, dimmed GBM, multi-pulse only
+\newcommand{\pGlobal}{\ensuremath{0.57}} % analysis/significance.py: P_GLOBAL
+\newcommand{\pXrt}{\ensuremath{2.7 \times 10^{-4}}} % analysis/significance.py: P_XRT
+\newcommand{\pWave}{\ensuremath{2.5 \times 10^{-4}}} % analysis/significance.py: P_WAVE_PARENT
+\newcommand{\pDelay}{\ensuremath{8.7 \times 10^{-3}}} % analysis/significance.py: P_DT
+\newcommand{\pUvot}{\ensuremath{0.012}} % analysis/significance.py: P_UVOT
+\newcommand{\pUvotBlind}{\ensuremath{0.025}} % analysis/significance.py: P_UVOT_BLIND
+\newcommand{\sigFive}{\ensuremath{6.9}} % analysis/output/significance.csv: Baseline, five-factor product
+\newcommand{\pFive}{\ensuremath{4.0 \times 10^{-12}}} % analysis/output/significance.csv: Baseline, five-factor product, p
+\newcommand{\sigNoDelay}{\ensuremath{6.2}} % analysis/output/significance.csv: Four-factor, no delay prior
+\newcommand{\sigBaseXrt}{\ensuremath{5.5}} % analysis/output/significance.csv: Baseline, gamma rays and XRT
+\newcommand{\sigNullXrt}{\ensuremath{5.3}} % analysis/output/significance.csv: Gamma rays and XRT, 37,128-pair and dimmed-GBM nulls
+\newcommand{\sigTrialsXrt}{\ensuremath{3.8}} % analysis/output/significance.csv: Search trials and XRT only
+\newcommand{\sigFisher}{\ensuremath{2.7\text{--}4.1}} % analysis/skydex/followups/spectral-lightcurve-xray-audit.md, Revisions: Fisher's method without the delay factor (quoted, not recomputed)
+\newcommand{\sigFisherDelay}{\ensuremath{4.6}} % analysis/skydex/followups/spectral-lightcurve-xray-audit.md, Revisions: Fisher's method with the delay factor (quoted, not recomputed)
+\newcommand{\sigAdjusted}{\ensuremath{3.5\text{--}4.5}} % analysis/skydex/followups/raw-heasarc-eso-audit.md: non-uniform XRT tiling and no delay prior (quoted, not recomputed)
+\newcommand{\figBins}{\ensuremath{55}} % analysis/output/gbm_quicklook.json, 256 ms displayed bins
+\newcommand{\figOffset}{\ensuremath{16}} % analysis/output/gbm_quicklook.json, 256 ms displayed bins
+\newcommand{\figPrimary}{\ensuremath{0.964}} % analysis/output/gbm_quicklook.json, 256 ms displayed bins
+\newcommand{\figIndependent}{\ensuremath{0.959}} % analysis/output/gbm_quicklook.json, 256 ms displayed bins
+\newcommand{\rateReplay}{\ensuremath{0.041\text{--}0.042}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\bootReplay}{\ensuremath{0.018\text{--}0.078}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctControls}{\ensuremath{281}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctDraws}{\ensuremath{786{,}800}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctPairs}{\ensuremath{39{,}340}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctMatches}{\ensuremath{323\text{ and }332}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctGridRate}{\ensuremath{0.031}} % analysis/output/ctime/rates.csv, both roles, ten seeds
+\newcommand{\ctEfficiency}{\ensuremath{18.5\text{--}19.5}} % analysis/output/ctime/injections.json, fixed-cut diagonal
+\newcommand{\sigHeld}{\ensuremath{3.2\text{--}3.9}} % analysis/output/ctime/rank_checks.csv, iso_z, original
+\newcommand{\sigPool}{\ensuremath{3.8\text{--}4.0}} % analysis/output/ctime/rank_checks.csv, iso_z, pool high r
+\newcommand{\sigJoint}{\ensuremath{4.7}} % analysis/output/ctime/catalog_bounds.csv, grid
+\newcommand{\sigCorr}{\ensuremath{4.2}} % analysis/output/ctime/catalog_bounds.csv, grid r only
+\newcommand{\latOffset}{\ensuremath{2.1}} % analysis/output/xrt_geometry.json, LAT offset (arcmin)
+\newcommand{\pulseOne}{\ensuremath{670}} % analysis/skydex/followups/gbm-delay-recovery.md, Measuring the offset
+\newcommand{\pulseTwo}{\ensuremath{689}} % analysis/skydex/followups/gbm-delay-recovery.md, Measuring the offset
+\newcommand{\pulseDifference}{\ensuremath{19}} % analysis/skydex/followups/gbm-delay-recovery.md, Measuring the offset
+\newcommand{\xrtDisk}{\ensuremath{2.5 \times 10^{-4}}} % analysis/output/xrt_geometry.json, xrtDisk
+\newcommand{\xrtCentral}{\ensuremath{1.1 \times 10^{-3}}} % analysis/output/xrt_geometry.json, xrtCentral
+\newcommand{\xrtMap}{\ensuremath{8.3 \times 10^{-4}}} % analysis/output/xrt_geometry.json, xrtMap
+\newcommand{\xrtLens}{\ensuremath{0.27}} % analysis/output/xrt_joint.json, lens
+\newcommand{\xrtBare}{\ensuremath{0.047}} % analysis/output/xrt_joint.json, lens_no_constant
+\newcommand{\xrtSteady}{\ensuremath{0.06}} % analysis/output/xrt_joint.json, persistent_only_in_november

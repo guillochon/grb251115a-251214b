@@ -1,0 +1,7 @@
+=== REAL PAIR BENCHMARKS (256 ms CTIME, stretch=1, shift=-0.60 s) ===
+  netA = 9501 cts, netB = 2107 cts (ratio = 4.51)
+  8-300 keV:  D = 72.8/61 (p=0.143), r = 0.819
+  8-50 keV:   D = 71.9/61 (p=0.161), r = 0.752, R = 4.39
+  50-300 keV: D = 65.5/61 (p=0.322), r = 0.744, R = 4.73
+  Joint 2-b:  D_ach = 137.7/123 (p=0.172), R = 4.49
+=== TRUE-LENS TPR (1,000 trials): {'d_all': 0.825, 'd_all_r': 0.741, 'd_ach': 0.538, 'd_ach_r': 0.5} ===

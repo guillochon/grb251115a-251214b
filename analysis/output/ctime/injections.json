@@ -1,0 +1,38 @@
+{
+  "trigger": {
+    "observed_peaks": [
+      2,
+      4
+    ],
+    "trials": 2810,
+    "successes": [
+      549,
+      487,
+      837
+    ],
+    "multi_trials": 1470,
+    "multi_successes": [
+      270,
+      237,
+      432
+    ]
+  },
+  "active": {
+    "observed_peaks": [
+      2,
+      4
+    ],
+    "trials": 2810,
+    "successes": [
+      519,
+      449,
+      814
+    ],
+    "multi_trials": 1510,
+    "multi_successes": [
+      264,
+      227,
+      419
+    ]
+  }
+}

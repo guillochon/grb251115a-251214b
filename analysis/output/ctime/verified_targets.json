@@ -1,0 +1,32 @@
+{
+  "b1_n6.pha": {
+    "trigger": "bn251115139",
+    "detector": "n6",
+    "met": 784869607.66655,
+    "sha256": "ccd74c89579ca1ad705bbe8732372fcb725afcff96d783ed67530ca897cdeed8"
+  },
+  "b1_n7.pha": {
+    "trigger": "bn251115139",
+    "detector": "n7",
+    "met": 784869607.66655,
+    "sha256": "16477b610aa67386c1c477f34b16b031a71d3260236b8ae6ba1cd09b7b130565"
+  },
+  "b1_n8.pha": {
+    "trigger": "bn251115139",
+    "detector": "n8",
+    "met": 784869607.66655,
+    "sha256": "a03fdbd9d4064bfd901aeb943bfb5015ffa56da05193daed399f71ecacb68918"
+  },
+  "b2_n3.pha": {
+    "trigger": "bn251214377",
+    "detector": "n3",
+    "met": 787395743.028482,
+    "sha256": "388ffcd04e7086b611893720f0d06f884284664fa497b5f719b6f0d520a58811"
+  },
+  "b2_n4.pha": {
+    "trigger": "bn251214377",
+    "detector": "n4",
+    "met": 787395743.028482,
+    "sha256": "bc1f2327faefa187abec087a377b02e8e6c03e8d070694d866e57de6453ffa55"
+  }
+}

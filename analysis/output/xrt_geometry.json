@@ -1,0 +1,56 @@
+{
+  "LAT": {
+    "offset_arcsec": 125.26698287190496,
+    "ring_hit": 0.024440574213553952,
+    "LAT90": 0.00025137888660265194,
+    "overlap": 0.00013462821336248051,
+    "central": 0.0011083952619062695
+  },
+  "alternate_center": {
+    "offset_arcsec": 142.69295743595117,
+    "ring_hit": 0.021977676645944477,
+    "LAT90": 0.00025137888660265194,
+    "overlap": 0.00013462821336248051,
+    "central": 0.0009183166644467197
+  },
+  "pixel": {
+    "tile": {
+      "area_arcmin2": 442.9544580074353,
+      "disk_fraction": 0.00044604898175380883,
+      "count_fraction": 0.0008189180524386334,
+      "count_fraction_outside_60": 4.5625401415791304e-05
+    },
+    "offaxis": {
+      "area_arcmin2": 178.84175875440633,
+      "disk_fraction": 0.0009494135213747507,
+      "count_fraction": 0.001916089106774497,
+      "count_fraction_outside_60": 0.0
+    },
+    "central": {
+      "area_arcmin2": 12.15576294172284,
+      "disk_fraction": 0.0012698412698412698,
+      "count_fraction": 0.004317460317460317,
+      "count_fraction_outside_60": 0.0
+    }
+  },
+  "quarter_pixel": {
+    "tile": {
+      "area_arcmin2": 442.9544580074353,
+      "disk_fraction": 0.00045824563359863957,
+      "count_fraction": 0.0008250163783610488,
+      "count_fraction_outside_60": 4.759909715260885e-05
+    },
+    "offaxis": {
+      "area_arcmin2": 178.79844178963782,
+      "disk_fraction": 0.0009701472001433099,
+      "count_fraction": 0.001926805145557152,
+      "count_fraction_outside_60": 0.0
+    },
+    "central": {
+      "area_arcmin2": 12.146404933743893,
+      "disk_fraction": 0.0012628769767201735,
+      "count_fraction": 0.004352557127312296,
+      "count_fraction_outside_60": 0.0
+    }
+  }
+}

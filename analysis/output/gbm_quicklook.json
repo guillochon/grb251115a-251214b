@@ -1,0 +1,66 @@
+{
+  "sha256": {
+    "glg_trigdat_all_bn251115139_v01.fit": "d65bcb1aa5c3f52618fbae28ec99c40e577f7d1d0de4304dc8ad77335d5d396f",
+    "glg_tte_n6_bn251115139_v00.fit": "a3baf88d145adc62ba14cace4b4f98639f4697d7fb82382617d8b040941e4b45",
+    "b1_n6.pha": "ccd74c89579ca1ad705bbe8732372fcb725afcff96d783ed67530ca897cdeed8",
+    "glg_tte_n7_bn251115139_v00.fit": "b8a5b2b29cfd51cae9470641adaa521de1b537662cf67b9666d4a662219281a1",
+    "b1_n7.pha": "16477b610aa67386c1c477f34b16b031a71d3260236b8ae6ba1cd09b7b130565",
+    "glg_tte_n8_bn251115139_v00.fit": "ff12140605231fe42c8f765bdc17dc520d5cca8d7f60a722f3fc76e84a9a06da",
+    "b1_n8.pha": "a03fdbd9d4064bfd901aeb943bfb5015ffa56da05193daed399f71ecacb68918"
+  },
+  "hard_1024": {
+    "ctime_verified_bins": 69,
+    "median_background": 530.0,
+    "first": 1240.0,
+    "dip": 560.0,
+    "second": 765.0
+  },
+  "mathur": {
+    "r": 0.9999616282642237,
+    "scale_bg_slope": [
+      663.593072147618,
+      549.4090140601146,
+      0.07094909192848878
+    ],
+    "rms_counts": 1.3941503702339544,
+    "max_abs_counts": 3.274152119242899,
+    "integer_matches": 16,
+    "plotted_gbm_bat_r": 0.9589874678356243,
+    "bins": 55,
+    "first_edge_s": -1.584,
+    "offset_ms": 0,
+    "lo_kev": 8
+  },
+  "finding": {
+    "r": 0.999997379475598,
+    "scale_bg_slope": [
+      690.7523274917605,
+      550.7446505540328,
+      0.10243718424323114
+    ],
+    "rms_counts": 0.021399330485972878,
+    "max_abs_counts": 0.038101555429648215,
+    "integer_matches": 55,
+    "plotted_gbm_bat_r": 0.9644186582000607,
+    "bins": 55,
+    "first_edge_s": -1.496,
+    "offset_ms": 16,
+    "lo_kev": 10,
+    "r_unshifted": 0.9971747996908275,
+    "max_err_difference": 0.00012080543668936683,
+    "alternate_15_350": {
+      "r": 0.9979463207492205,
+      "scale_bg_slope": [
+        632.62452125613,
+        498.915321359535,
+        -0.9411993735485572
+      ],
+      "rms_counts": 8.998617682124074,
+      "max_abs_counts": 29.70971856419203,
+      "integer_matches": 4
+    },
+    "broad_peak2_over_peak1": 1.0708328713798243,
+    "soft_peak2_over_peak1": 1.3507235533184825,
+    "hard_peak2_over_peak1": 0.6703113980516837
+  }
+}

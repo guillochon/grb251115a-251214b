@@ -1,0 +1,9 @@
+case,factors,p,sigma_two_sided,source
+"Baseline, five-factor product",global x XRT x wave x delay x UVOT,4.037e-12,6.94,finding
+"Baseline, gamma rays and XRT",global x XRT x wave,3.877e-08,5.50,finding
+"Five-factor, unclipped UVOT null",global x XRT x wave x delay x UVOT,8.414e-12,6.83,Wolk (astrometry audit)
+"Four-factor, no delay prior",global x XRT x wave x UVOT,4.651e-10,6.23,Wolk (raw audit); Bloom
+"Gamma rays and XRT, 37,128-pair null",global x XRT x wave,1.407e-07,5.26,Wolk (37k audit)
+"Gamma rays and XRT, dimmed-GBM null",global x XRT x wave,1.290e-07,5.28,Wolk (dimmed controls)
+"Light-curve bound and XRT, no trials",XRT x wave,2.790e-06,4.69,Mathur (audit)
+Search trials and XRT only,global x XRT,1.536e-04,3.79,Mathur (audit)
