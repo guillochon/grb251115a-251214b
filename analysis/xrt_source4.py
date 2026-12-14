@@ -54,7 +54,8 @@ R_MAIN = 25.0                 # the aperture of the original analysis
 BG_ANNULUS = (60.0, 150.0)    # arcsec
 BANDS = {"0.3-10 keV": (30, 1000), "0.5-3 keV": (50, 300)}  # PI channels of 10 eV
 T_FIT_MIN = 10e3              # s; fit the decay after the early steep phase
-PILEUP_RATE = 0.5             # ct/s; PC-mode bins above this are left out
+T_LATE = 80e3                 # s; the last December visit, for the steady-source test
+PILEUP_RATE = 0.5            # ct/s; PC-mode bins above this are left out
 GAMMA_RATIO = (2.64, 0.23)    # finding; analysis/output/verify_lensing_stats.txt
 
 _vg = fits.open(RAW / "swift-xrt-caldb" / "swxvign20010101v001.fits")["VIG_COEF"].data[0]
@@ -232,6 +233,31 @@ def main() -> None:
             say(f"  {center_name:12s} r = {r}\": {c['n']} events, rate {r1:.2e} ct/s, ratio {r1/r2:.2f} "
                 f"(68%: {q[0]:.2f}-{q[2]:.2f}); doubled tail against the gamma-ray "
                 f"{GAMMA_RATIO[0]} +/- {GAMMA_RATIO[1]}: {tail_two:.2f}")
+    # ---- steady source ----------------------------------------------------------------
+    # If Source 4 were a steady unrelated source, the late December exposures of the same
+    # position would contain it at its November rate. Compare the counts after T_LATE with
+    # that rate alone (ignoring the afterglow, which only adds counts), in the same aperture
+    # centered on the afterglow. The December data are near on-axis, where the PSF puts more
+    # of the flux inside 25", so the test is conservative.
+    say()
+    late = tm > T_LATE
+    n_late, bg_late, dt_late = int(n[late].sum()), float(bg[late].sum()), float(dt[late].sum())
+    res["steady"] = {"t_min": T_LATE, "n": n_late, "bg": bg_late, "exposure": dt_late}
+    say(f"Steady-source test, GRB 251214B position after T0+{T_LATE/1e3:.0f} ks: {n_late} events in "
+        f"{dt_late:.0f} s, background {bg_late:.2f}")
+    for r in [20, 25]:
+        c = res["source4"]["apertures"][f"afterglow, 0.3-10 keV, r={r}"]
+        r1 = (c["n_vigcorr"] - c["bg_vigcorr"]) / expo1
+        mu = r1 * dt_late + bg_late
+        p = float(stats.poisson.cdf(n_late, mu))
+        # Average over the Poisson uncertainty of the November rate (Jeffreys posterior).
+        wmean = c["n_vigcorr"] / c["n"]
+        lam = rng.gamma(c["n"] + 0.5, size=40000)
+        r1s = np.clip((lam - c["bg"]) * wmean / expo1, 0.0, None)
+        p_marg = float(np.mean(stats.poisson.cdf(n_late, r1s * dt_late + bg_late)))
+        res["steady"][f"r={r}"] = {"rate_src4": r1, "expected": mu, "p_le_n": p, "p_le_n_marg": p_marg}
+        say(f"  Source 4 (afterglow-centered, r = {r}\") at {r1:.2e} ct/s predicts {mu:.1f} events; "
+            f"P(<= {n_late}) = {p:.1e}, or {p_marg:.1e} over the uncertainty of the November rate")
     res["grb251214b"] = {"rate_at_tmid": r2, "rate_err_frac": dlnr2, "alpha": float(alpha),
                          "alpha_err": float(np.sqrt(cov[1, 1])), "n_bins": int(use.sum())}
 

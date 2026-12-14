@@ -60,3 +60,7 @@ Ratio of Source 4 to GRB 251214B at equal times after each burst (0.3-10 keV):
   afterglow    r = 20": 4 events, rate 3.77e-03 ct/s, ratio 0.81 (68%: 0.47-1.46); doubled tail against the gamma-ray 2.64 +/- 0.23: 0.03
   afterglow    r = 25": 5 events, rate 4.58e-03 ct/s, ratio 0.99 (68%: 0.61-1.72); doubled tail against the gamma-ray 2.64 +/- 0.23: 0.05
   afterglow    r = 30": 6 events, rate 5.34e-03 ct/s, ratio 1.15 (68%: 0.74-1.98); doubled tail against the gamma-ray 2.64 +/- 0.23: 0.10
+
+Steady-source test, GRB 251214B position after T0+80 ks: 12 events in 5081 s, background 1.69
+  Source 4 (afterglow-centered, r = 20") at 3.77e-03 ct/s predicts 20.9 events; P(<= 12) = 2.6e-02, or 1.6e-01 over the uncertainty of the November rate
+  Source 4 (afterglow-centered, r = 25") at 4.58e-03 ct/s predicts 25.0 events; P(<= 12) = 3.2e-03, or 9.3e-02 over the uncertainty of the November rate

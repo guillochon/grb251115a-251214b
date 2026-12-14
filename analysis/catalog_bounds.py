@@ -71,7 +71,10 @@ def main():
             low, high = bounds(p, q)
             rows.append(dict(sky=sky, mode=row["mode"], cut=row["cut"], nonzero=len(p), area_sum=p.sum(),
                              largest_share=p.max()/p.sum(), rate=q, lower=low, upper=high,
-                             sigma_min=sigma(high), sigma_max=sigma(low)))
+                             sigma_min=sigma(high), sigma_max=sigma(low),
+                             # Same conversion at the burst-level bootstrap endpoints of the rate.
+                             sigma_boot_low=sigma(bounds(p, float(row["high"]))[1]),
+                             sigma_boot_high=sigma(bounds(p, float(row["low"]))[1])))
     with (OUT / "catalog_bounds.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

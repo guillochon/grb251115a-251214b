@@ -1,0 +1,10 @@
+observed maximum doublet score: 3.36
+Gaussian noise realizations: 6 of 200 reach 3.36 (0.03); median maximum 2.26
+fake doublet spacings 1.5-8.0 x Mg II in the real spectrum: 11 of 14 reach 3.36; maxima 3.72, 5.72, 5.16, 2.90, 6.78, 5.98, 5.72, 4.69, 2.98, 4.04, 4.51, 2.71, 5.28, 4.04
+rest-frame equivalent widths at z = 2.1856 (box of 150 km/s):
+  C IV 1548 (UVB, 4932 A): -0.24 +/- 0.68 A, 3 sigma < 2.1 A
+  C IV 1551 (UVB, 4940 A): 0.28 +/- 0.98 A, 3 sigma < 3.2 A
+  Al II 1671 (UVB, 5322 A): -0.20 +/- 1.14 A, 3 sigma < 3.4 A
+  Fe II 2344 (VIS, 7468 A): 0.17 +/- 0.49 A, 3 sigma < 1.7 A
+  Fe II 2383 (VIS, 7591 A): -1.70 +/- 0.72 A, 3 sigma < 2.2 A (telluric)
+  Fe II 2600 (VIS, 8283 A): 0.26 +/- 0.84 A, 3 sigma < 2.8 A (telluric)

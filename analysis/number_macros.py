@@ -36,7 +36,7 @@ MAIN = ROOT / "paper/main.tex"
 DASH = "\\text{--}"
 
 # Macros whose values the abstract must repeat as plain TeX.
-ABSTRACT = ["rateReplay", "sigHeld", "sigJoint", "latOffset"]
+ABSTRACT = ["ctGridRate", "sigHeld", "sigJoint", "latOffset"]
 
 # Values quoted from follow-up analyses, not recomputed here: (value, source).
 QUOTED = {
@@ -123,6 +123,8 @@ def replay_numbers():
     yield "ctMatches", " and ".join(r["hits"] for r in fixed).replace(" and ", r"\text{ and }"), source
     yield "ctGridRate", percent(float(next(r["rate"] for r in rates if r["cut"] == "grid"
                                          and r["mode"] == "trigger" and r["population"] == "all"))), source
+    grid = next(r for r in rates if r["cut"] == "grid" and r["mode"] == "trigger" and r["population"] == "all")
+    yield "ctGridBoot", rng(100*float(grid["low"]), 100*float(grid["high"]), ".3f"), source + ", grid, 95% bootstrap"
     inj = json.loads((OUT/"ctime/injections.json").read_text())
     yield "ctEfficiency", rng(*sorted(100*r["successes"][0]/r["trials"] for r in inj.values()), ".1f"), (
         "analysis/output/ctime/injections.json, fixed-cut diagonal")
@@ -134,6 +136,9 @@ def replay_numbers():
     for key, cut in [("sigJoint", "grid"), ("sigCorr", "grid r only")]:
         row = next(r for r in catalog if r["sky"] == "isotropic" and r["cut"] == cut)
         yield key, format(float(row["sigma_min"]), ".1f"), "analysis/output/ctime/catalog_bounds.csv, " + cut
+    row = next(r for r in catalog if r["sky"] == "isotropic" and r["cut"] == "grid")
+    yield "sigJointBoot", rng(float(row["sigma_boot_low"]), float(row["sigma_boot_high"]), ".1f"), (
+        "analysis/output/ctime/catalog_bounds.csv, grid, bootstrap endpoints")
     geo = json.loads((OUT/"xrt_geometry.json").read_text())
     yield "latOffset", format(geo["LAT"]["offset_arcsec"]/60, ".1f"), "analysis/output/xrt_geometry.json, LAT offset (arcmin)"
     source = "analysis/skydex/followups/gbm-delay-recovery.md, Measuring the offset"
